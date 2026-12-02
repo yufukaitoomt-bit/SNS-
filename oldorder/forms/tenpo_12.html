@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8"><title>店舗売上実行表</title>
+<style>
+@page { size: A4 portrait; margin: 8mm 9mm; }
+* { box-sizing: border-box; }
+body { font-family:"Noto Sans CJK JP","Noto Sans JP","Hiragino Sans","Yu Gothic",sans-serif;
+       margin:0; color:#000; font-size:8.4pt; }
+.title { font-size:13.5pt; font-weight:700; letter-spacing:1px; white-space:nowrap; }
+.hdr { display:flex; align-items:flex-end; gap:5mm; border-bottom:2px solid #000;
+       padding-bottom:1.4mm; margin-bottom:2mm; }
+.hdr .f { font-size:9pt; white-space:nowrap; }
+.hdr .u { display:inline-block; border-bottom:1px solid #000; min-width:25mm; height:4.4mm; }
+.hdr .u.s { min-width:10mm; }
+table { border-collapse:collapse; width:100%; table-layout:fixed; border:1.4px solid #000; }
+th,td { border:0.6px solid #777; text-align:center; padding:0; }
+thead th { background:#e8eaec; font-weight:700; font-size:6.9pt; line-height:1.12;
+           border:0.9px solid #333; height:4.6mm; }
+thead th.grp { background:#d8dbde; }
+tbody td { height:6mm; }
+tbody td.g { background:#fafbfc; }
+tbody td.d { background:#f4f5f6; font-weight:600; font-size:7.8pt; }
+tbody tr.sum td { height:6.4mm; background:#e8eaec; font-weight:700; border-top:1.4px solid #000; }
+.mid { border:1.4px solid #000; background:#f4f5f6; margin:2mm 0;
+       display:flex; align-items:center; padding:1.2mm 2mm; gap:2mm; }
+.mid .lab { font-size:8.2pt; font-weight:700; white-space:nowrap; }
+.mid .item { display:flex; align-items:flex-end; gap:0.7mm; font-size:7.9pt; white-space:nowrap; }
+.mid .item .l { display:inline-block; border-bottom:1px solid #000; min-width:11mm; height:4.4mm; background:#fff; }
+.boxes { display:flex; gap:4mm; margin-top:2mm; }
+.box { flex:1; border:1.4px solid #000; padding:1.4mm 2mm; }
+.box .cap { font-size:8pt; font-weight:700; border-bottom:1px solid #000;
+            padding-bottom:0.7mm; margin-bottom:1.2mm; }
+.lines div { border-bottom:0.6px dotted #888; height:4.6mm; }
+.note { font-size:6.9pt; color:#333; margin-top:1.2mm; line-height:1.5; }
+</style></head><body>
+
+<div class="hdr">
+  <div class="title">店舗売上実行表</div>
+  <div class="f">店舗 <span class="u"></span></div>
+  <div class="f">店長 <span class="u"></span></div>
+  <div class="f"><b>2026年 12月</b></div>
+  <div class="f">月予算 ¥<span class="u"></span></div>
+</div>
+
+<table><thead><tr><th rowspan="2" style="width:7mm">日付</th><th rowspan="2" style="width:6mm">曜</th><th rowspan="2" style="width:18mm">日別予算</th><th rowspan="2" style="width:18mm">実績</th><th rowspan="2" style="width:19mm">累計</th><th rowspan="2" style="width:9mm">点数</th><th rowspan="2" style="width:9mm">客数</th><th rowspan="2" style="width:11mm">セット率</th><th rowspan="2" style="width:18mm">客単価</th><th class="grp" colspan="3">入店客数</th><th rowspan="2" style="width:10mm">試着数</th><th rowspan="2" style="width:11mm">試着率</th><th rowspan="2" style="width:11mm">決定率</th></tr><tr><th class="grp" style="width:11mm">合計</th><th class="grp" style="width:9mm">海外</th><th class="grp" style="width:11mm">日本人</th></tr></thead><tbody><tr><td class="d">1</td><td class="d">火</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="g"></td><td class="g"></td><td class="g"></td><td></td><td></td><td></td></tr><tr><td class="d">2</td><td class="d">水</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="g"></td><td class="g"></td><td class="g"></td><td></td><td></td><td></td></tr><tr><td class="d">3</td><td class="d">木</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="g"></td><td class="g"></td><td class="g"></td><td></td><td></td><td></td></tr><tr><td class="d">4</td><td class="d">金</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="g"></td><td class="g"></td><td class="g"></td><td></td><td></td><td></td></tr><tr><td class="d">5</td><td class="d">土</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="g"></td><td class="g"></td><td class="g"></td><td></td><td></td><td></td></tr><tr><td class="d">6</td><td class="d">日</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="g"></td><td class="g"></td><td class="g"></td><td></td><td></td><td></td></tr><tr><td class="d">7</td><td class="d">月</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="g"></td><td class="g"></td><td class="g"></td><td></td><td></td><td></td></tr><tr><td class="d">8</td><td class="d">火</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="g"></td><td class="g"></td><td class="g"></td><td></td><td></td><td></td></tr><tr><td class="d">9</td><td class="d">水</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="g"></td><td class="g"></td><td class="g"></td><td></td><td></td><td></td></tr><tr><td class="d">10</td><td class="d">木</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="g"></td><td class="g"></td><td class="g"></td><td></td><td></td><td></td></tr><tr><td class="d">11</td><td class="d">金</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="g"></td><td class="g"></td><td class="g"></td><td></td><td></td><td></td></tr><tr><td class="d">12</td><td class="d">土</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="g"></td><td class="g"></td><td class="g"></td><td></td><td></td><td></td></tr><tr><td class="d">13</td><td class="d">日</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="g"></td><td class="g"></td><td class="g"></td><td></td><td></td><td></td></tr><tr><td class="d">14</td><td class="d">月</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="g"></td><td class="g"></td><td class="g"></td><td></td><td></td><td></td></tr><tr><td class="d">15</td><td class="d">火</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="g"></td><td class="g"></td><td class="g"></td><td></td><td></td><td></td></tr></tbody></table>
+
+<div class="mid">
+  <div class="lab">中間（15日終了時点）</div>
+  <div class="item"><b>予算比</b><span class="l"></span>％</div>
+  <div class="item"><b>予算残</b>¥<span class="l"></span></div>
+  <div class="item"><b>客単価</b>¥<span class="l"></span></div>
+  <div class="item"><b>セット率</b><span class="l"></span></div>
+  <div class="item"><b>試着率</b><span class="l"></span>％</div>
+  <div class="item"><b>決定率</b><span class="l"></span>％</div>
+</div>
+
+<table><thead><tr><th rowspan="2" style="width:7mm">日付</th><th rowspan="2" style="width:6mm">曜</th><th rowspan="2" style="width:18mm">日別予算</th><th rowspan="2" style="width:18mm">実績</th><th rowspan="2" style="width:19mm">累計</th><th rowspan="2" style="width:9mm">点数</th><th rowspan="2" style="width:9mm">客数</th><th rowspan="2" style="width:11mm">セット率</th><th rowspan="2" style="width:18mm">客単価</th><th class="grp" colspan="3">入店客数</th><th rowspan="2" style="width:10mm">試着数</th><th rowspan="2" style="width:11mm">試着率</th><th rowspan="2" style="width:11mm">決定率</th></tr><tr><th class="grp" style="width:11mm">合計</th><th class="grp" style="width:9mm">海外</th><th class="grp" style="width:11mm">日本人</th></tr></thead><tbody><tr><td class="d">16</td><td class="d">水</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="g"></td><td class="g"></td><td class="g"></td><td></td><td></td><td></td></tr><tr><td class="d">17</td><td class="d">木</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="g"></td><td class="g"></td><td class="g"></td><td></td><td></td><td></td></tr><tr><td class="d">18</td><td class="d">金</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="g"></td><td class="g"></td><td class="g"></td><td></td><td></td><td></td></tr><tr><td class="d">19</td><td class="d">土</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="g"></td><td class="g"></td><td class="g"></td><td></td><td></td><td></td></tr><tr><td class="d">20</td><td class="d">日</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="g"></td><td class="g"></td><td class="g"></td><td></td><td></td><td></td></tr><tr><td class="d">21</td><td class="d">月</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="g"></td><td class="g"></td><td class="g"></td><td></td><td></td><td></td></tr><tr><td class="d">22</td><td class="d">火</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="g"></td><td class="g"></td><td class="g"></td><td></td><td></td><td></td></tr><tr><td class="d">23</td><td class="d">水</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="g"></td><td class="g"></td><td class="g"></td><td></td><td></td><td></td></tr><tr><td class="d">24</td><td class="d">木</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="g"></td><td class="g"></td><td class="g"></td><td></td><td></td><td></td></tr><tr><td class="d">25</td><td class="d">金</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="g"></td><td class="g"></td><td class="g"></td><td></td><td></td><td></td></tr><tr><td class="d">26</td><td class="d">土</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="g"></td><td class="g"></td><td class="g"></td><td></td><td></td><td></td></tr><tr><td class="d">27</td><td class="d">日</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="g"></td><td class="g"></td><td class="g"></td><td></td><td></td><td></td></tr><tr><td class="d">28</td><td class="d">月</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="g"></td><td class="g"></td><td class="g"></td><td></td><td></td><td></td></tr><tr><td class="d">29</td><td class="d">火</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="g"></td><td class="g"></td><td class="g"></td><td></td><td></td><td></td></tr><tr><td class="d">30</td><td class="d">水</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="g"></td><td class="g"></td><td class="g"></td><td></td><td></td><td></td></tr><tr><td class="d">31</td><td class="d">木</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="g"></td><td class="g"></td><td class="g"></td><td></td><td></td><td></td></tr><tr class="sum"><td class="d" colspan="2">月計</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="g"></td><td class="g"></td><td class="g"></td><td></td><td></td><td></td></tr></tbody></table>
+
+<div class="boxes">
+  <div class="box">
+    <div class="cap">中間コメント（15日時点）</div>
+    <div class="lines"><div></div><div></div><div></div><div></div></div>
+  </div>
+  <div class="box">
+    <div class="cap">成果・課題（1ヶ月の振り返り）</div>
+    <div class="lines"><div></div><div></div><div></div><div></div></div>
+  </div>
+</div>
+
+<div class="mid" style="margin-top:2mm;margin-bottom:1mm">
+  <div class="lab">最終（月末）</div>
+  <div class="item"><b>予算比</b><span class="l"></span>％</div>
+  <div class="item"><b>予算残</b>¥<span class="l"></span></div>
+  <div class="item"><b>客単価</b>¥<span class="l"></span></div>
+  <div class="item"><b>セット率</b><span class="l"></span></div>
+  <div class="item"><b>試着率</b><span class="l"></span>％</div>
+  <div class="item"><b>決定率</b><span class="l"></span>％</div>
+</div>
+
+<div class="note">
+セット率＝点数÷客数　／　客単価＝実績÷客数　／　試着率＝試着数÷入店客数　／　決定率＝客数÷入店客数　／　累計＝その日までの実績の合計　／　入店客数＝海外＋日本人
+</div>
+
+
+</body></html>
