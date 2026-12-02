@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<style>
+  :root { --ink:#111; --line:#d8dbde; --bg:#f4f5f6; --accent:#111; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body { font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;
+         margin:0; background:var(--bg); color:var(--ink); font-size:15px; line-height:1.7; }
+  .wrap { max-width:680px; margin:0 auto; padding:14px 14px 80px; }
+  .top { display:flex; align-items:baseline; justify-content:space-between; margin-bottom:12px; }
+  .top h1 { font-size:19px; margin:0; letter-spacing:1px; }
+  .top .me { font-size:11px; color:#777; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:10px;
+          padding:16px; margin-bottom:12px; }
+  .card > h2 { font-size:15px; margin:0 0 12px; padding-bottom:8px;
+               border-bottom:2px solid var(--ink); display:flex; align-items:center; gap:8px; }
+  .step { background:var(--ink); color:#fff; font-size:12px; border-radius:4px;
+          padding:1px 7px; font-weight:700; }
+  label.fl { display:block; font-size:13px; font-weight:600; margin:10px 0 4px; }
+  input[type=text], input[type=date], textarea {
+          width:100%; border:1px solid var(--line); border-radius:6px; padding:10px;
+          font-size:16px; font-family:inherit; background:#fff; }
+  textarea { min-height:78px; resize:vertical; line-height:1.7; }
+  button { font-family:inherit; cursor:pointer; border:0; border-radius:8px; font-weight:700; }
+  .btn { background:var(--ink); color:#fff; padding:14px 18px; font-size:16px; width:100%; }
+  .btn:disabled { background:#b9bcbf; }
+  .btn.ghost { background:#fff; color:var(--ink); border:2px solid var(--ink); }
+  .btn.rec { background:#c62828; }
+  .btn.stop { background:#111; }
+  .row2 { display:flex; gap:10px; }
+  .row2 > * { flex:1; }
+
+  /* ルーレット */
+  .slot { background:var(--ink); color:#fff; border-radius:10px; padding:18px 16px;
+          min-height:132px; display:flex; flex-direction:column; justify-content:center; }
+  .slot .tag { font-size:11px; opacity:.65; letter-spacing:2px; }
+  .slot .name { font-size:22px; font-weight:800; margin:3px 0 2px; line-height:1.3; }
+  .slot .cat { font-size:12px; opacity:.8; }
+  .slot .mod { margin-top:12px; padding-top:10px; border-top:1px solid rgba(255,255,255,.28);
+               font-size:14px; font-weight:700; }
+  .slot.spin .name, .slot.spin .mod { filter:blur(3px); opacity:.75; }
+  .detail { margin-top:10px; background:var(--bg); border-radius:8px; padding:12px 14px; }
+  .detail ul { margin:0; padding-left:18px; }
+  .detail li { margin:3px 0; font-size:14px; }
+  .muted { font-size:12px; color:#777; }
+
+  /* 録音 */
+  .meterwrap { margin:12px 0 6px; }
+  .meter { height:14px; background:#e4e6e8; border-radius:7px; overflow:hidden; }
+  .meter > i { display:block; height:100%; width:0%; background:#2e7d32; transition:width .06s linear; }
+  .meter.hot > i { background:#c62828; }
+  .timer { font-variant-numeric:tabular-nums; font-size:30px; font-weight:800; text-align:center;
+           letter-spacing:2px; margin:4px 0; }
+  .recstate { text-align:center; font-size:12px; color:#777; min-height:18px; }
+  .dot { display:inline-block; width:9px; height:9px; border-radius:50%; background:#c62828;
+         margin-right:6px; animation:bl 1s infinite; }
+  @keyframes bl { 50% { opacity:.25; } }
+
+  /* チェックシート */
+  .cat { border:1px solid var(--line); border-radius:8px; margin-bottom:10px; overflow:hidden; }
+  .cat > .h { background:var(--bg); padding:9px 12px; font-weight:700; font-size:14px;
+              display:flex; justify-content:space-between; align-items:center; }
+  .cat > .h .sc { font-size:12px; color:#555; font-variant-numeric:tabular-nums; }
+  .it { padding:10px 12px; border-top:1px solid #eceff1; }
+  .it p { margin:0 0 8px; font-size:14px; line-height:1.6; }
+  .opts { display:flex; gap:6px; }
+  .opts label { flex:1; }
+  .opts input { position:absolute; opacity:0; pointer-events:none; }
+  .opts span { display:block; text-align:center; border:1.6px solid var(--line); border-radius:6px;
+               padding:9px 2px; font-size:13px; font-weight:700; background:#fff; }
+  .opts input:checked + span { background:var(--ink); color:#fff; border-color:var(--ink); }
+  .legend { font-size:12px; color:#666; margin-bottom:10px; }
+  .totalbar { position:fixed; left:0; right:0; bottom:0; background:#fff;
+              border-top:1px solid var(--line); padding:10px 14px;
+              display:flex; align-items:center; gap:12px; }
+  .totalbar .n { font-size:18px; font-weight:800; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .totalbar button { flex:1; padding:13px; font-size:15px; }
+  .ok { background:#e8f5e9; border:1px solid #a5d6a7; border-radius:8px; padding:12px; font-size:14px; }
+  .ng { background:#ffebee; border:1px solid #ef9a9a; border-radius:8px; padding:12px; font-size:14px; }
+  a { color:#1565c0; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="top">
+    <h1>OLD ORDER ロープレ</h1>
+    <div class="me"><?= email ?></div>
+  </div>
+
+  <div id="warn"></div>
+
+  <!-- 実施情報 -->
+  <div class="card">
+    <h2>実施情報</h2>
+    <div class="row2">
+      <div><label class="fl">実施日</label><input type="date" id="f_date"></div>
+      <div><label class="fl">スタッフ名</label><input type="text" id="f_staff" placeholder="ロープレを受ける人"></div>
+    </div>
+    <label class="fl">ロープレ担当者</label>
+    <input type="text" id="f_trainer" placeholder="お客様役・評価する人">
+  </div>
+
+  <!-- ① お客様設定 -->
+  <div class="card">
+    <h2><span class="step">1</span>お客様設定</h2>
+    <div class="slot" id="slot">
+      <div class="tag">CUSTOMER</div>
+      <div class="name" id="s_name">ボタンを押してください</div>
+      <div class="cat" id="s_cat"></div>
+      <div class="mod" id="s_mod" style="display:none"></div>
+    </div>
+    <div class="detail" id="s_detail" style="display:none"><ul id="s_ul"></ul></div>
+    <div style="height:10px"></div>
+    <button class="btn" id="btn_spin">ルーレットを回す</button>
+    <p class="muted" id="s_count"></p>
+    <p class="muted">※ロープレ用の架空の設定です。実際の接客では、年齢や性別でお客様のニーズを決めつけないこと。</p>
+  </div>
+
+  <!-- ② 録音 -->
+  <div class="card">
+    <h2><span class="step">2</span>録音</h2>
+    <div class="timer" id="t_time">00:00</div>
+    <div class="recstate" id="t_state">マイクの許可を求められたら「許可」を押してください</div>
+    <div class="meterwrap">
+      <div class="meter" id="meter"><i id="meter_i"></i></div>
+      <p class="muted" id="meter_msg" style="margin:4px 0 0">音を拾うとバーが動きます</p>
+    </div>
+    <div class="row2">
+      <button class="btn rec" id="btn_rec">▶　録音開始</button>
+      <button class="btn stop" id="btn_stop" disabled>■　停止</button>
+    </div>
+    <div style="height:10px"></div>
+    <div id="up_msg"></div>
+  </div>
+
+  <!-- ③ チェックシート -->
+  <div class="card">
+    <h2><span class="step">3</span>チェックシート</h2>
+    <div class="legend">3：できている　／　2：一部できている　／　1：改善が必要</div>
+    <div id="chk"></div>
+
+    <label class="fl">【良かった点】</label>
+    <textarea id="f_good"></textarea>
+    <label class="fl">【改善が必要な点】</label>
+    <textarea id="f_improve"></textarea>
+    <label class="fl">【次回意識すること】</label>
+    <textarea id="f_next"></textarea>
+  </div>
+
+  <div id="result"></div>
+</div>
+
+<div class="totalbar">
+  <div class="n" id="total">0 / 0</div>
+  <button class="btn" id="btn_save">保存する</button>
+</div>
+
+<script>
+var DATA = null, AUDIO = {url:'', name:''};
+var $ = function(id){ return document.getElementById(id); };
+
+function warn(html, cls){ $('warn').innerHTML = html ? '<div class="'+(cls||'ng')+'" style="margin-bottom:12px">'+html+'</div>' : ''; }
+
+/* ---------- 初期化 ---------- */
+$('f_date').value = new Date().toISOString().slice(0,10);
+
+google.script.run.withSuccessHandler(function(d){
+  DATA = d;
+  $('s_count').textContent = 'お客様設定 ' + d.personas.length + '件 ／ 追加設定 ' + d.modifiers.length + '件（すべて均等）';
+  buildChecklist();
+  if (!d.folderReady) warn('録音の保存先フォルダ（DRIVE_FOLDER_ID）が未設定です。録音はできますが保存できません。統括に連絡してください。');
+}).withFailureHandler(function(e){ warn('データの読み込みに失敗しました：' + e.message); }).getAppData();
+
+/* ---------- ① ルーレット ---------- */
+function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
+
+$('btn_spin').onclick = function(){
+  if (!DATA) return;
+  var slot = $('slot'), n = 0;
+  slot.classList.add('spin');
+  $('s_detail').style.display = 'none';
+  $('s_mod').style.display = 'block';
+  var iv = setInterval(function(){
+    var p = pick(DATA.personas);
+    $('s_name').textContent = p.t;
+    $('s_cat').textContent = p.g + '／' + p.c;
+    $('s_mod').textContent = pick(DATA.modifiers);
+    if (++n > 16) {
+      clearInterval(iv);
+      slot.classList.remove('spin');
+      var fp = pick(DATA.personas), fm = pick(DATA.modifiers);
+      $('s_name').textContent = fp.t;
+      $('s_cat').textContent = fp.g + '／' + fp.c;
+      $('s_mod').textContent = '＋　' + fm;
+      var ul = $('s_ul'); ul.innerHTML = '';
+      fp.d.forEach(function(x){ var li=document.createElement('li'); li.textContent=x; ul.appendChild(li); });
+      $('s_detail').style.display = 'block';
+      slot.dataset.persona = fp.g + '／' + fp.c + '／' + fp.t;
+      slot.dataset.modifier = fm;
+    }
+  }, 55);
+};
+
+/* ---------- ② 録音 ---------- */
+var MIME = '', EXT = 'webm';
+(function(){
+  var cands = [['audio/webm;codecs=opus','webm'],['audio/webm','webm'],
+               ['audio/mp4','m4a'],['audio/mpeg','mp3']];
+  for (var i=0;i<cands.length;i++){
+    if (window.MediaRecorder && MediaRecorder.isTypeSupported(cands[i][0])) { MIME=cands[i][0]; EXT=cands[i][1]; break; }
+  }
+})();
+
+var rec = null, chunks = [], stream = null, t0 = 0, tiv = null, ac = null, raf = null;
+
+function fmt(ms){
+  var s = Math.floor(ms/1000);
+  return ('0'+Math.floor(s/60)).slice(-2) + ':' + ('0'+(s%60)).slice(-2);
+}
+
+$('btn_rec').onclick = async function(){
+  if (!window.MediaRecorder) { warn('このブラウザは録音に対応していません。Chrome または Safari の最新版をお使いください。'); return; }
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ audio:{
+      echoCancellation:false, noiseSuppression:false, autoGainControl:true, channelCount:1
+    }});
+  } catch(e){ warn('マイクを使えません：' + e.message + '<br>ブラウザの設定でマイクを許可してください。'); return; }
+  warn('');
+
+  // レベルメーター
+  ac = new (window.AudioContext||window.webkitAudioContext)();
+  var src = ac.createMediaStreamSource(stream), an = ac.createAnalyser();
+  an.fftSize = 1024; src.connect(an);
+  var buf = new Uint8Array(an.fftSize), quiet = 0;
+  (function loop(){
+    an.getByteTimeDomainData(buf);
+    var peak = 0;
+    for (var i=0;i<buf.length;i++){ var v = Math.abs(buf[i]-128)/128; if (v>peak) peak = v; }
+    var pct = Math.min(100, Math.round(peak*180));
+    $('meter_i').style.width = pct + '%';
+    $('meter').className = 'meter' + (pct > 92 ? ' hot' : '');
+    if (pct < 3) { quiet++; } else { quiet = 0; }
+    $('meter_msg').textContent = quiet > 150 ? '音を拾えていません。マイクの向きと距離を確認してください'
+                               : (pct > 92 ? '音が大きすぎます。少し離れてください' : '音を拾っています');
+    raf = requestAnimationFrame(loop);
+  })();
+
+  chunks = [];
+  rec = new MediaRecorder(stream, MIME ? { mimeType:MIME, audioBitsPerSecond:64000 } : undefined);
+  rec.ondataavailable = function(e){ if (e.data && e.data.size) chunks.push(e.data); };
+  rec.onstop = onStopped;
+  rec.start(1000);
+
+  t0 = Date.now();
+  tiv = setInterval(function(){ $('t_time').textContent = fmt(Date.now()-t0); }, 200);
+  $('t_state').innerHTML = '<span class="dot"></span>録音中';
+  $('btn_rec').disabled = true; $('btn_stop').disabled = false;
+  $('up_msg').innerHTML = '';
+};
+
+$('btn_stop').onclick = function(){
+  if (rec && rec.state !== 'inactive') rec.stop();
+  $('btn_stop').disabled = true;
+};
+
+function cleanup(){
+  clearInterval(tiv); cancelAnimationFrame(raf);
+  if (stream) stream.getTracks().forEach(function(t){ t.stop(); });
+  if (ac) { try { ac.close(); } catch(e){} }
+  $('meter_i').style.width = '0%';
+  $('meter_msg').textContent = '音を拾うとバーが動きます';
+}
+
+function onStopped(){
+  cleanup();
+  $('t_state').textContent = '停止しました';
+  var blob = new Blob(chunks, { type: MIME || 'audio/webm' });
+  $('up_msg').innerHTML = '<div class="ok">録音：' + fmt(Date.now()-t0) +
+      '（' + (blob.size/1048576).toFixed(1) + 'MB）<br>ドライブに保存しています…</div>';
+  upload(blob);
+}
+
+async function upload(blob){
+  var CH = 2*1024*1024, total = Math.ceil(blob.size/CH) || 1;
+  var sid = String(Date.now()) + Math.floor(Math.random()*1000);
+  try {
+    for (var i=0;i<total;i++){
+      var b64 = await toB64(blob.slice(i*CH, (i+1)*CH));
+      await call('uploadChunk', sid, i, b64);
+      $('up_msg').innerHTML = '<div class="ok">ドライブに保存しています… ' + (i+1) + ' / ' + total + '</div>';
+    }
+    var meta = { ext:EXT, mime:(MIME||'audio/webm'),
+                 staff:$('f_staff').value.trim(), persona:$('slot').dataset.persona||'' };
+    var r = await call('finalizeRecording', sid, total, meta);
+    AUDIO = { url:r.url, name:r.name };
+    $('up_msg').innerHTML = '<div class="ok"><b>ドライブに保存しました</b><br>' +
+        r.name + '<br><a href="' + r.url + '" target="_blank">ドライブで開く</a></div>';
+  } catch(e){
+    $('up_msg').innerHTML = '<div class="ng"><b>保存に失敗しました</b><br>' + e.message +
+        '<br>チェックシートは保存できます。録音をやり直す場合はもう一度録音してください。</div>';
+  } finally {
+    $('btn_rec').disabled = false;
+  }
+}
+
+function toB64(part){
+  return new Promise(function(res, rej){
+    var fr = new FileReader();
+    fr.onload = function(){ res(String(fr.result).split(',')[1]); };
+    fr.onerror = function(){ rej(new Error('読み込みに失敗しました')); };
+    fr.readAsDataURL(part);
+  });
+}
+
+function call(fn){
+  var args = Array.prototype.slice.call(arguments, 1);
+  return new Promise(function(res, rej){
+    google.script.run.withSuccessHandler(res).withFailureHandler(rej)[fn].apply(null, args);
+  });
+}
+
+/* ---------- ③ チェックシート ---------- */
+var N = 0;
+function buildChecklist(){
+  var host = $('chk'), idx = 0, html = '';
+  DATA.checklist.forEach(function(c, ci){
+    html += '<div class="cat"><div class="h"><span>' + c.no + ' ' + c.name +
+            '</span><span class="sc" id="sc' + ci + '">0 / ' + (c.items.length*3) + '</span></div>';
+    c.items.forEach(function(it){
+      html += '<div class="it"><p>' + it + '</p><div class="opts">';
+      [3,2,1].forEach(function(v){
+        html += '<label><input type="radio" name="q' + idx + '" value="' + v + '" data-c="' + ci +
+                '"><span>' + v + '</span></label>';
+      });
+      html += '</div></div>';
+      idx++;
+    });
+    html += '</div>';
+  });
+  N = idx;
+  host.innerHTML = html;
+  host.addEventListener('change', recalc);
+  recalc();
+}
+
+function recalc(){
+  var total = 0, per = {};
+  for (var i=0;i<N;i++){
+    var el = document.querySelector('input[name=q' + i + ']:checked');
+    if (el){ var v = Number(el.value), c = el.dataset.c;
+             total += v; per[c] = (per[c]||0) + v; }
+  }
+  DATA.checklist.forEach(function(c, ci){
+    $('sc'+ci).textContent = (per[ci]||0) + ' / ' + (c.items.length*3);
+  });
+  $('total').textContent = total + ' / ' + (N*3);
+}
+
+/* ---------- 保存 ---------- */
+$('btn_save').onclick = function(){
+  var miss = [];
+  if (!$('f_staff').value.trim()) miss.push('スタッフ名');
+  if (!$('slot').dataset.persona) miss.push('お客様設定（ルーレット）');
+  var scores = [], blank = 0;
+  for (var i=0;i<N;i++){
+    var el = document.querySelector('input[name=q' + i + ']:checked');
+    scores.push(el ? Number(el.value) : '');
+    if (!el) blank++;
+  }
+  if (blank) miss.push('チェックシート（未入力 ' + blank + ' 項目）');
+  if (miss.length){ warn('次の項目を入力してください：<br>・' + miss.join('<br>・')); window.scrollTo(0,0); return; }
+  warn('');
+
+  var b = $('btn_save'); b.disabled = true; b.textContent = '保存中…';
+  call('saveChecklist', {
+    date:$('f_date').value, staff:$('f_staff').value.trim(), trainer:$('f_trainer').value.trim(),
+    persona:$('slot').dataset.persona, modifier:$('slot').dataset.modifier,
+    scores:scores, good:$('f_good').value, improve:$('f_improve').value, next:$('f_next').value,
+    audioUrl:AUDIO.url, audioName:AUDIO.name
+  }).then(function(r){
+    $('result').innerHTML = '<div class="ok"><b>保存しました</b><br>合計 ' + r.total + ' / ' + r.max +
+      ' 点<br><a href="' + r.url + '" target="_blank">記録シートを開く</a></div>';
+    b.textContent = '保存しました';
+    window.scrollTo(0, document.body.scrollHeight);
+  }).catch(function(e){
+    warn('保存に失敗しました：' + e.message);
+    b.disabled = false; b.textContent = '保存する';
+  });
+};
+</script>
+</body>
+</html>
