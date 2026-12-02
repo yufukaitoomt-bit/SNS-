@@ -19,7 +19,7 @@
   .step { background:var(--ink); color:#fff; font-size:12px; border-radius:4px;
           padding:1px 7px; font-weight:700; }
   label.fl { display:block; font-size:13px; font-weight:600; margin:10px 0 4px; }
-  input[type=text], input[type=date], textarea {
+  input[type=text], input[type=date], select, textarea {
           width:100%; border:1px solid var(--line); border-radius:6px; padding:10px;
           font-size:16px; font-family:inherit; background:#fff; }
   textarea { min-height:78px; resize:vertical; line-height:1.7; }
@@ -99,6 +99,16 @@
       <div><label class="fl">実施日</label><input type="date" id="f_date"></div>
       <div><label class="fl">スタッフ名</label><input type="text" id="f_staff" placeholder="ロープレを受ける人"></div>
     </div>
+    <label class="fl">実施店舗</label>
+    <select id="f_store">
+      <option value="">選んでください</option>
+      <option>原宿</option>
+      <option>裏原</option>
+      <option>大阪</option>
+      <option>名古屋</option>
+      <option>事務所</option>
+      <option>その他</option>
+    </select>
     <label class="fl">ロープレ担当者</label>
     <input type="text" id="f_trainer" placeholder="お客様役・評価する人">
   </div>
@@ -363,6 +373,7 @@ function recalc(){
 $('btn_save').onclick = function(){
   var miss = [];
   if (!$('f_staff').value.trim()) miss.push('スタッフ名');
+  if (!$('f_store').value) miss.push('実施店舗');
   if (!$('slot').dataset.persona) miss.push('お客様設定（ルーレット）');
   var scores = [], blank = 0;
   for (var i=0;i<N;i++){
@@ -376,7 +387,8 @@ $('btn_save').onclick = function(){
 
   var b = $('btn_save'); b.disabled = true; b.textContent = '保存中…';
   call('saveChecklist', {
-    date:$('f_date').value, staff:$('f_staff').value.trim(), trainer:$('f_trainer').value.trim(),
+    date:$('f_date').value, staff:$('f_staff').value.trim(), store:$('f_store').value,
+    trainer:$('f_trainer').value.trim(),
     persona:$('slot').dataset.persona, modifier:$('slot').dataset.modifier,
     scores:scores, good:$('f_good').value, improve:$('f_improve').value, next:$('f_next').value,
     audioUrl:AUDIO.url, audioName:AUDIO.name

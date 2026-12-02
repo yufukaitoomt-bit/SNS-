@@ -16,7 +16,10 @@
 
 const CONFIG = {
   DRIVE_FOLDER_ID: '1WHvLMAIS07EFAvW57dJ7Vlyiza1kidjk',   // 設定済み（OLD ORDER ロープレ録音）
-  ALLOWED_EMAILS: [             // ←★社内メンバーを列挙（小文字で）
+  // ★本番は Google Chat「OLD ORDER 店舗総合」のメンバー48名（2026/12/02時点）が入っています。
+  // 　メールアドレスは個人情報のためリポジトリには保存していません。
+  // 　実体は Mac の /Users/kaito/oldorder-roleplay/src/Code.gs と emails.txt を参照。
+  ALLOWED_EMAILS: [
     'yufukaito.omt@gmail.com'
   ],
   SHEET_NAME: 'ロープレ記録',
@@ -126,7 +129,7 @@ function saveChecklist(p) {
   const total = scores.reduce(function (a, b) { return a + (Number(b) || 0); }, 0);
   const max = CHECKLIST.reduce(function (a, c) { return a + c.items.length; }, 0) * 3;
 
-  sh.appendRow([new Date(), p.date || '', p.staff || '', p.trainer || '',
+  sh.appendRow([new Date(), p.date || '', p.staff || '', p.store || '', p.trainer || '',
                 p.persona || '', p.modifier || '',
                 total, max, (max ? Math.round(total / max * 1000) / 10 : ''),
                 p.good || '', p.improve || '', p.next || '',
@@ -145,7 +148,7 @@ function sheet_() {
   const ss = SpreadsheetApp.create(CONFIG.SHEET_NAME);
   props.setProperty('SHEET_ID', ss.getId());
   const sh = ss.getSheets()[0];
-  const head = ['保存日時', '実施日', 'スタッフ名', 'ロープレ担当者', 'お客様設定', '追加設定',
+  const head = ['保存日時', '実施日', 'スタッフ名', '実施店舗', 'ロープレ担当者', 'お客様設定', '追加設定',
                 '合計', '満点', '達成率(%)', '良かった点', '改善が必要な点', '次回意識すること',
                 '録音URL', '録音ファイル名', '入力者'];
   CHECKLIST.forEach(function (c) {
