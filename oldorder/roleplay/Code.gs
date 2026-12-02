@@ -15,7 +15,7 @@
  */
 
 const CONFIG = {
-  DRIVE_FOLDER_ID: '',          // ←★必ず設定
+  DRIVE_FOLDER_ID: '1WHvLMAIS07EFAvW57dJ7Vlyiza1kidjk',   // 設定済み（OLD ORDER ロープレ録音）
   ALLOWED_EMAILS: [             // ←★社内メンバーを列挙（小文字で）
     'yufukaito.omt@gmail.com'
   ],
