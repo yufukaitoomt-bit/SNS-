@@ -6,7 +6,7 @@
  */
 
 const REF_URLS = [
-  'https://www.instagram.com/reel/XXXXXXXXXXX/',
+  'https://vt.tiktok.com/ZSsQJgKau/',
   'https://www.instagram.com/reel/YYYYYYYYYYY/',
   'https://www.instagram.com/reel/ZZZZZZZZZZZ/'
 ];
@@ -23,13 +23,13 @@ function createKocForm() {
   const form = FormApp.create('OLD ORDER 投稿クーポン 応募フォーム');
 
   form.setDescription(
-    'OLD ORDERでご購入いただいた商品をリール投稿してくださった方に、\n' +
+    'OLD ORDERでご購入いただいた商品を動画で投稿してくださった方に、\n' +
     '次回のお買い物で使える 30%OFFクーポン（上限10,000円・有効期限3か月）をお渡しします。\n' +
     '\n' +
     '────────────────────\n' +
     '■ 応募の流れ\n' +
     '────────────────────\n' +
-    '1. 商品が写ったリールを投稿する\n' +
+    '1. 商品が写った動画を投稿する（Instagramリール／TikTok どちらでも）\n' +
     '2. 指定のアカウントをタグ付けする\n' +
     '　 ・店舗でご購入の方 … 購入された店舗 ＋ @oldorder_japan\n' +
     '　 ・オンラインでご購入の方 … @oldorder_japan のみ\n' +
@@ -92,6 +92,12 @@ function createKocForm() {
       .setHelpText('例）Turbo GT / White Silver')
       .setRequired(true);
 
+  // 5. 投稿先
+  form.addMultipleChoiceItem()
+      .setTitle('投稿したSNS')
+      .setChoiceValues(['Instagram（リール）', 'TikTok', '両方'])
+      .setRequired(true);
+
   // 5. アカウント
   form.addTextItem()
       .setTitle('投稿したアカウント名（@から入力してください）')
@@ -100,8 +106,8 @@ function createKocForm() {
 
   // 6. 投稿URL
   form.addTextItem()
-      .setTitle('投稿したリールのURL')
-      .setHelpText('投稿を開いて「リンクをコピー」したものを貼り付けてください')
+      .setTitle('投稿のURL')
+      .setHelpText('投稿を開いて「リンクをコピー」「共有」からコピーしたものを貼り付けてください')
       .setRequired(true);
 
   // 7. タグ付けの確認

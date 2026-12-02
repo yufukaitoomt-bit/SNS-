@@ -59,12 +59,12 @@ body{font-family:"Noto Sans CJK JP","Noto Sans JP","Hiragino Sans",sans-serif;
 </style></head><body>
   <div class="eyebrow">OLD ORDER</div>
   <div class="h1">投稿して<br><em>30%OFF</em></div>
-  <div class="sub">買っていただいた1足を、リールに上げてください。<br>
+  <div class="sub">買っていただいた1足を、動画に上げてください。<br>
   次回のお買い物で使える30%OFFクーポンをお送りします。</div>
 
   <div class="steps">
-    <div class="step"><div class="n">1</div><div class="t">リールを<br>投稿する</div>
-      <div class="d">買っていただいた商品が写っていればOK。内容は自由です。</div></div>
+    <div class="step"><div class="n">1</div><div class="t">動画を<br>投稿する</div>
+      <div class="d">Instagramのリール／TikTok どちらでも。商品が写っていればOK、内容は自由です。</div></div>
     <div class="step"><div class="n">2</div><div class="t">タグを<br>つける</div>
       <div class="d">下のとおりにタグ付けしてください。</div></div>
     <div class="step"><div class="n">3</div><div class="t">フォームから<br>応募する</div>
