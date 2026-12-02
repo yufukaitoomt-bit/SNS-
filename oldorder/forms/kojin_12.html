@@ -19,33 +19,22 @@ table { border-collapse:collapse; width:100%; table-layout:fixed; }
 th,td { border:0.6px solid #777; text-align:center; padding:0; }
 thead th { background:#e8eaec; font-weight:700; font-size:7.3pt; height:6.4mm;
            border:0.9px solid #333; line-height:1.15; }
-thead th.osh { background:#d8dbde; }
+thead th.ap { background:#d8dbde; }
 tbody td { height:6.3mm; }
-tbody td.osh { background:#fafbfc; }
+tbody td.ap { background:#fafbfc; }
 tbody td.d { background:#f4f5f6; font-weight:600; font-size:8pt; }
 tbody tr.sum td { height:6.8mm; background:#e8eaec; font-weight:700; border-top:1.4px solid #000; }
 table.grid { border:1.4px solid #000; }
 .box { border:1.4px solid #000; padding:1.6mm 2mm; display:flex; flex-direction:column; }
 .box .cap { font-size:8pt; font-weight:700; border-bottom:1px solid #000;
             padding-bottom:0.8mm; margin-bottom:1.4mm; }
-.caprow { display:flex; justify-content:space-between; align-items:baseline; }
-.caprow .sub { font-size:7.4pt; }
 .lines { flex:1; display:flex; flex-direction:column; justify-content:space-evenly; }
-.lines div { border-bottom:0.6px dotted #888; height:4.4mm; }
-.oshi { display:flex; flex-direction:column; gap:1.6mm; margin-top:0.8mm; }
-.oshi div { display:flex; align-items:flex-end; gap:1mm; font-size:7.8pt; }
-.oshi span.n { font-weight:700; }
-.oshi span.l { flex:1; border-bottom:0.8px solid #000; height:4.4mm; }
-.oshi span.q { width:10mm; border-bottom:0.8px solid #000; height:4.4mm; margin-left:1mm; }
-.oshi span.t { font-size:7.4pt; }
-.ashi { display:flex; align-items:flex-end; gap:1mm; font-size:7.8pt; font-weight:700;
-        border:1px solid #000; background:#f4f5f6; padding:1mm 1.4mm; margin-bottom:1.6mm; }
-.ashi .l { flex:1; border-bottom:1px solid #000; height:4.4mm; background:#fff; }
+.lines div { border-bottom:0.6px dotted #888; height:4.6mm; }
 .mid { border:1.4px solid #000; background:#f4f5f6; margin:2.4mm 0;
-       display:flex; align-items:center; padding:1.4mm 2mm; gap:2.4mm; }
-.mid .lab { font-size:8.4pt; font-weight:700; white-space:nowrap; }
-.mid .item { display:flex; align-items:flex-end; gap:0.8mm; font-size:8.2pt; white-space:nowrap; }
-.mid .item .l { display:inline-block; border-bottom:1px solid #000; min-width:15mm; height:4.6mm; background:#fff; }
+       display:flex; align-items:center; padding:1.4mm 2mm; gap:3mm; }
+.mid .lab { font-size:8.6pt; font-weight:700; white-space:nowrap; }
+.mid .item { display:flex; align-items:flex-end; gap:1mm; font-size:8.4pt; white-space:nowrap; }
+.mid .item .l { display:inline-block; border-bottom:1px solid #000; min-width:19mm; height:4.6mm; background:#fff; }
 .note { font-size:7pt; color:#333; margin-top:1.2mm; line-height:1.5; }
 </style></head><body>
 
@@ -66,24 +55,18 @@ table.grid { border:1.4px solid #000; }
         <th style="width:20mm">累計</th><th style="width:9.5mm">点数</th>
         <th style="width:9.5mm">客数</th><th style="width:12mm">セット率</th>
         <th style="width:19mm">客単価</th>
-        <th class="osh" style="width:12mm">推し<br>足数</th>
+        <th class="ap" style="width:13mm">アパレル<br>点数</th>
       </tr></thead>
-      <tbody><tr><td class="d">1</td><td class="d">火</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="osh"></td></tr><tr><td class="d">2</td><td class="d">水</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="osh"></td></tr><tr><td class="d">3</td><td class="d">木</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="osh"></td></tr><tr><td class="d">4</td><td class="d">金</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="osh"></td></tr><tr><td class="d">5</td><td class="d">土</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="osh"></td></tr><tr><td class="d">6</td><td class="d">日</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="osh"></td></tr><tr><td class="d">7</td><td class="d">月</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="osh"></td></tr><tr><td class="d">8</td><td class="d">火</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="osh"></td></tr><tr><td class="d">9</td><td class="d">水</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="osh"></td></tr><tr><td class="d">10</td><td class="d">木</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="osh"></td></tr><tr><td class="d">11</td><td class="d">金</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="osh"></td></tr><tr><td class="d">12</td><td class="d">土</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="osh"></td></tr><tr><td class="d">13</td><td class="d">日</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="osh"></td></tr><tr><td class="d">14</td><td class="d">月</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="osh"></td></tr><tr><td class="d">15</td><td class="d">火</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="osh"></td></tr></tbody>
+      <tbody><tr><td class="d">1</td><td class="d">火</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="ap"></td></tr><tr><td class="d">2</td><td class="d">水</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="ap"></td></tr><tr><td class="d">3</td><td class="d">木</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="ap"></td></tr><tr><td class="d">4</td><td class="d">金</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="ap"></td></tr><tr><td class="d">5</td><td class="d">土</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="ap"></td></tr><tr><td class="d">6</td><td class="d">日</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="ap"></td></tr><tr><td class="d">7</td><td class="d">月</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="ap"></td></tr><tr><td class="d">8</td><td class="d">火</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="ap"></td></tr><tr><td class="d">9</td><td class="d">水</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="ap"></td></tr><tr><td class="d">10</td><td class="d">木</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="ap"></td></tr><tr><td class="d">11</td><td class="d">金</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="ap"></td></tr><tr><td class="d">12</td><td class="d">土</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="ap"></td></tr><tr><td class="d">13</td><td class="d">日</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="ap"></td></tr><tr><td class="d">14</td><td class="d">月</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="ap"></td></tr><tr><td class="d">15</td><td class="d">火</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="ap"></td></tr></tbody>
     </table>
   </div>
   <div class="right">
     <div class="box" style="flex:1">
-      <div class="cap caprow"><span>推しアイテム 3つ</span><span class="sub">販売足数</span></div>
-      <div class="oshi">
-        <div><span class="n">①</span><span class="l"></span><span class="q"></span><span class="t">足</span></div>
-        <div><span class="n">②</span><span class="l"></span><span class="q"></span><span class="t">足</span></div>
-        <div><span class="n">③</span><span class="l"></span><span class="q"></span><span class="t">足</span></div>
-      </div>
-    </div>
-    <div class="box" style="flex:1.7">
       <div class="cap">中間コメント（15日時点）</div>
-      <div class="ashi">推しスニーカー販売足数<span class="l"></span>足</div>
-      <div class="lines"><div></div><div></div><div></div><div></div><div></div></div>
+      <div class="lines">
+        <div></div><div></div><div></div><div></div><div></div>
+        <div></div><div></div><div></div><div></div><div></div>
+      </div>
     </div>
   </div>
 </div>
@@ -105,9 +88,9 @@ table.grid { border:1.4px solid #000; }
         <th style="width:20mm">累計</th><th style="width:9.5mm">点数</th>
         <th style="width:9.5mm">客数</th><th style="width:12mm">セット率</th>
         <th style="width:19mm">客単価</th>
-        <th class="osh" style="width:12mm">推し<br>足数</th>
+        <th class="ap" style="width:13mm">アパレル<br>点数</th>
       </tr></thead>
-      <tbody><tr><td class="d">16</td><td class="d">水</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="osh"></td></tr><tr><td class="d">17</td><td class="d">木</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="osh"></td></tr><tr><td class="d">18</td><td class="d">金</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="osh"></td></tr><tr><td class="d">19</td><td class="d">土</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="osh"></td></tr><tr><td class="d">20</td><td class="d">日</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="osh"></td></tr><tr><td class="d">21</td><td class="d">月</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="osh"></td></tr><tr><td class="d">22</td><td class="d">火</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="osh"></td></tr><tr><td class="d">23</td><td class="d">水</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="osh"></td></tr><tr><td class="d">24</td><td class="d">木</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="osh"></td></tr><tr><td class="d">25</td><td class="d">金</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="osh"></td></tr><tr><td class="d">26</td><td class="d">土</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="osh"></td></tr><tr><td class="d">27</td><td class="d">日</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="osh"></td></tr><tr><td class="d">28</td><td class="d">月</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="osh"></td></tr><tr><td class="d">29</td><td class="d">火</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="osh"></td></tr><tr><td class="d">30</td><td class="d">水</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="osh"></td></tr><tr><td class="d">31</td><td class="d">木</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="osh"></td></tr><tr class="sum"><td class="d" colspan="2">月計</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="osh"></td></tr></tbody>
+      <tbody><tr><td class="d">16</td><td class="d">水</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="ap"></td></tr><tr><td class="d">17</td><td class="d">木</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="ap"></td></tr><tr><td class="d">18</td><td class="d">金</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="ap"></td></tr><tr><td class="d">19</td><td class="d">土</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="ap"></td></tr><tr><td class="d">20</td><td class="d">日</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="ap"></td></tr><tr><td class="d">21</td><td class="d">月</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="ap"></td></tr><tr><td class="d">22</td><td class="d">火</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="ap"></td></tr><tr><td class="d">23</td><td class="d">水</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="ap"></td></tr><tr><td class="d">24</td><td class="d">木</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="ap"></td></tr><tr><td class="d">25</td><td class="d">金</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="ap"></td></tr><tr><td class="d">26</td><td class="d">土</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="ap"></td></tr><tr><td class="d">27</td><td class="d">日</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="ap"></td></tr><tr><td class="d">28</td><td class="d">月</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="ap"></td></tr><tr><td class="d">29</td><td class="d">火</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="ap"></td></tr><tr><td class="d">30</td><td class="d">水</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="ap"></td></tr><tr><td class="d">31</td><td class="d">木</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="ap"></td></tr><tr class="sum"><td class="d" colspan="2">月計</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td class="ap"></td></tr></tbody>
     </table>
   </div>
   <div class="right">
@@ -127,10 +110,9 @@ table.grid { border:1.4px solid #000; }
   <div class="item"><b>予算残</b>¥<span class="l"></span></div>
   <div class="item"><b>客単価</b>¥<span class="l"></span></div>
   <div class="item"><b>セット率</b><span class="l"></span></div>
-  <div class="item"><b>推しスニーカー販売足数</b><span class="l"></span>足</div>
 </div>
 
-<div class="note">セット率＝点数÷客数　／　客単価＝実績÷客数　／　累計＝その日までの実績の合計　／　推し足数＝その日に売れた推しアイテム①②③の合計</div>
+<div class="note">セット率＝点数÷客数　／　客単価＝実績÷客数　／　累計＝その日までの実績の合計</div>
 
 
 </body></html>
