@@ -158,6 +158,7 @@
     </div>
     <div style="height:10px"></div>
     <div id="up_msg"></div>
+    <button class="btn ghost" id="btn_retry" style="display:none;margin-top:10px">もう一度アップロード</button>
   </div>
 
   <!-- ③ チェックシート -->
@@ -234,6 +235,9 @@ function boot(){
     }
 
     buildChecklist();
+    restore_();
+    document.addEventListener('input', save_);
+    document.addEventListener('change', save_);
     if (!d.folderReady) warn('録音の保存先フォルダが未設定です。録音はできますが保存できません。統括に連絡してください。');
   }).catch(function(e){ warn('データの読み込みに失敗しました：' + e.message); });
 }
@@ -264,6 +268,7 @@ $('btn_spin').onclick = function(){
       $('s_detail').style.display = 'block';
       slot.dataset.persona = fp.g + '／' + fp.c + '／' + fp.t;
       slot.dataset.modifier = fm;
+      save_();
     }
   }, 55);
 };
@@ -279,6 +284,7 @@ var MIME = '', EXT = 'webm';
 })();
 
 var rec = null, chunks = [], stream = null, t0 = 0, tiv = null, ac = null, raf = null;
+var lastBlob = null, lastDur = 0;
 
 function fmt(ms){
   var s = Math.floor(ms/1000);
@@ -325,6 +331,12 @@ $('btn_rec').onclick = async function(){
   $('up_msg').innerHTML = '';
 };
 
+$('btn_retry').onclick = function(){
+  if (!lastBlob) { warn('録音データが残っていません。もう一度録音してください。'); return; }
+  $('up_msg').innerHTML = '<div class="ok">ドライブに保存しています…</div>';
+  upload(lastBlob);
+};
+
 $('btn_stop').onclick = function(){
   if (rec && rec.state !== 'inactive') rec.stop();
   $('btn_stop').disabled = true;
@@ -341,30 +353,51 @@ function cleanup(){
 function onStopped(){
   cleanup();
   $('t_state').textContent = '停止しました';
-  var blob = new Blob(chunks, { type: MIME || 'audio/webm' });
-  $('up_msg').innerHTML = '<div class="ok">録音：' + fmt(Date.now()-t0) +
-      '（' + (blob.size/1048576).toFixed(1) + 'MB）<br>ドライブに保存しています…</div>';
-  upload(blob);
+  lastBlob = new Blob(chunks, { type: MIME || 'audio/webm' });
+  lastDur = Date.now() - t0;
+  $('up_msg').innerHTML = '<div class="ok">録音：' + fmt(lastDur) +
+      '（' + (lastBlob.size/1048576).toFixed(1) + 'MB）<br>ドライブに保存しています…</div>';
+  upload(lastBlob);
+}
+
+function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
+
+/* 通信が不安定なときのために3回まで送り直す */
+async function callRetry(fn){
+  var args = Array.prototype.slice.call(arguments, 1), last = null;
+  for (var t=0; t<3; t++){
+    try { return await call.apply(null, [fn].concat(args)); }
+    catch(e){
+      last = e;
+      if (/合言葉/.test(e.message || '')) throw e;   // 合言葉違いは再試行しない
+      await sleep(1200 * (t+1));
+    }
+  }
+  throw last;
 }
 
 async function upload(blob){
   var CH = 2*1024*1024, total = Math.ceil(blob.size/CH) || 1;
   var sid = String(Date.now()) + Math.floor(Math.random()*1000);
+  $('btn_retry').style.display = 'none';
   try {
     for (var i=0;i<total;i++){
       var b64 = await toB64(blob.slice(i*CH, (i+1)*CH));
-      await call('uploadChunk', PASS, sid, i, b64);
+      await callRetry('uploadChunk', PASS, sid, i, b64);
       $('up_msg').innerHTML = '<div class="ok">ドライブに保存しています… ' + (i+1) + ' / ' + total + '</div>';
     }
     var meta = { ext:EXT, mime:(MIME||'audio/webm'), store:$('f_store').value,
                  staff:$('f_staff').value.trim(), persona:$('slot').dataset.persona||'' };
-    var r = await call('finalizeRecording', PASS, sid, total, meta);
+    var r = await callRetry('finalizeRecording', PASS, sid, total, meta);
     AUDIO = { url:r.url, name:r.name };
+    save_();
     $('up_msg').innerHTML = '<div class="ok"><b>ドライブに保存しました</b><br>' +
         r.name + '<br><a href="' + r.url + '" target="_blank">ドライブで開く</a></div>';
   } catch(e){
-    $('up_msg').innerHTML = '<div class="ng"><b>保存に失敗しました</b><br>' + e.message +
-        '<br>チェックシートは保存できます。録音をやり直す場合はもう一度録音してください。</div>';
+    $('up_msg').innerHTML = '<div class="ng"><b>録音が保存できていないため提出できません。</b><br>' +
+        e.message + '<br>下の「もう一度アップロード」を押してください。' +
+        '録り直す必要はありません。<br>何度やっても失敗する場合は、電波の良い場所で試してください。</div>';
+    $('btn_retry').style.display = 'block';
   } finally {
     $('btn_rec').disabled = false;
   }
@@ -385,6 +418,69 @@ function call(fn){
     google.script.run.withSuccessHandler(res).withFailureHandler(rej)[fn].apply(null, args);
   });
 }
+
+/* ---------- 入力の自動保存（通信失敗で入れ直しにならないように） ---------- */
+var KEY = 'oo_rp_draft';
+
+function save_(){
+  try {
+    var sc = [];
+    for (var i=0;i<N;i++){
+      var el = document.querySelector('input[name=q' + i + ']:checked');
+      sc.push(el ? el.value : '');
+    }
+    localStorage.setItem(KEY, JSON.stringify({
+      t: Date.now(),
+      date:$('f_date').value, staff:$('f_staff').value, store:$('f_store').value,
+      trainer:$('f_trainer').value, good:$('f_good').value,
+      improve:$('f_improve').value, next:$('f_next').value,
+      persona:$('slot').dataset.persona || '', modifier:$('slot').dataset.modifier || '',
+      pName:$('s_name').textContent, pCat:$('s_cat').textContent,
+      pMod:$('s_mod').textContent, pDetail:$('s_ul').innerHTML,
+      audio:AUDIO, scores:sc
+    }));
+  } catch(e) {}
+}
+
+function restore_(){
+  var d = null;
+  try { d = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch(e) { return; }
+  if (!d) return;
+  if (Date.now() - (d.t || 0) > 86400000) { clear_(); return; }   // 1日たったら捨てる
+
+  ['date','staff','store','trainer','good','improve','next'].forEach(function(k){
+    var el = $('f_' + k); if (el && d[k] != null) el.value = d[k];
+  });
+  if (d.persona){
+    $('slot').dataset.persona = d.persona;
+    $('slot').dataset.modifier = d.modifier || '';
+    $('s_name').textContent = d.pName || '';
+    $('s_cat').textContent = d.pCat || '';
+    $('s_mod').textContent = d.pMod || '';
+    $('s_mod').style.display = 'block';
+    $('s_ul').innerHTML = d.pDetail || '';
+    $('s_detail').style.display = 'block';
+  }
+  if (d.audio && d.audio.url){
+    AUDIO = d.audio;
+    $('up_msg').innerHTML = '<div class="ok"><b>録音は保存済みです</b><br>' + (AUDIO.name||'') +
+      '<br><a href="' + AUDIO.url + '" target="_blank">ドライブで開く</a></div>';
+  } else {
+    // 画面を閉じると録音データ（音声そのもの）は消えます。入力内容だけが残ります。
+    $('up_msg').innerHTML = '<div class="ng"><b>録音はやり直しが必要です</b><br>' +
+      '入力内容は残っていますが、音声データは画面を閉じた時点で消えています。' +
+      'もう一度「▶ 録音開始」から録ってください。</div>';
+  }
+  (d.scores || []).forEach(function(v, i){
+    if (!v) return;
+    var el = document.querySelector('input[name=q' + i + '][value="' + v + '"]');
+    if (el) el.checked = true;
+  });
+  recalc();
+  warn('前回の入力を復元しました。続きから入力できます。', 'ok');
+}
+
+function clear_(){ try { localStorage.removeItem(KEY); } catch(e) {} }
 
 /* ---------- ③ チェックシート ---------- */
 var N = 0;
@@ -428,6 +524,8 @@ $('btn_save').onclick = function(){
   var miss = [];
   if (!$('f_staff').value.trim()) miss.push('スタッフ名');
   if (!$('f_store').value) miss.push('実施店舗');
+  if (!$('f_trainer').value.trim()) miss.push('ロープレ担当者');
+  if (!AUDIO.url) miss.push('録音（ドライブへの保存まで終わっていません）');
   if (!$('slot').dataset.persona) miss.push('お客様設定（ルーレット）');
   var scores = [], blank = 0;
   for (var i=0;i<N;i++){
@@ -447,6 +545,7 @@ $('btn_save').onclick = function(){
     scores:scores, good:$('f_good').value, improve:$('f_improve').value, next:$('f_next').value,
     audioUrl:AUDIO.url, audioName:AUDIO.name
   }).then(function(r){
+    clear_();
     $('result').innerHTML = '<div class="ok"><b>保存しました</b><br>合計 ' + r.total + ' / ' + r.max +
       ' 点<br><a href="' + r.url + '" target="_blank">記録シートを開く</a></div>';
     b.textContent = '保存しました';
