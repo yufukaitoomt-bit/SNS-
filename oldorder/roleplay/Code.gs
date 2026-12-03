@@ -1,27 +1,24 @@
 /**
- * OLD ORDER ロープレアプリ
+ * OLD ORDER ロープレアプリ（C方式：executeAs MYSELF ＋ 合言葉）
  *
- * ■ 使う前に設定すること（下の CONFIG）
- *   1. DRIVE_FOLDER_ID … 録音を入れる本社管理のドライブフォルダのID
- *      （フォルダを開いたときのURL .../folders/ここ の部分）
- *   2. ALLOWED_EMAILS   … 使わせる社内メンバーのメールアドレス
+ * ■ デプロイ設定
+ *   次のユーザーとして実行：自分（MYSELF）
+ *   アクセスできるユーザー：Googleアカウントを持つ全員
+ *   ※MYSELF なので、録音も記録シートもオーナー（海登さん）の所有になります。
+ *   　フォルダを共有している人しか中身を見られません。
  *
- * ■ デプロイ設定（重要）
- *   デプロイ → 新しいデプロイ → 種類「ウェブアプリ」
- *     次のユーザーとして実行：ウェブアプリにアクセスしているユーザー
- *     アクセスできるユーザー：Googleアカウントを持つ全員
- *   ※「実行：自分」にするとログイン中のメールが取得できず、閲覧制限がかかりません
- *   ※DRIVE_FOLDER_ID のフォルダを、ALLOWED_EMAILS の全員に「編集者」で共有してください
+ * ■ 合言葉の設定（pushなしで変更できます）
+ *   スクリプトエディタ → プロジェクトの設定 → スクリプト プロパティ
+ *     プロパティ: PASSCODE    値: 任意の合言葉
+ *   または、エディタで setPasscode('あたらしい合言葉') を実行。
+ *
+ * ■ 合言葉はサーバー側で毎回確認しています
+ *   画面のロックだけだと、ブラウザのコンソールから直接関数を呼べてしまうため、
+ *   getAppData / uploadChunk / finalizeRecording / saveChecklist すべてで検証しています。
  */
 
 const CONFIG = {
-  DRIVE_FOLDER_ID: '1WHvLMAIS07EFAvW57dJ7Vlyiza1kidjk',   // 設定済み（OLD ORDER ロープレ録音）
-  // ★本番は Google Chat「OLD ORDER 店舗総合」のメンバー48名（2026/12/02時点）が入っています。
-  // 　メールアドレスは個人情報のためリポジトリには保存していません。
-  // 　実体は Mac の /Users/kaito/oldorder-roleplay/src/Code.gs と emails.txt を参照。
-  ALLOWED_EMAILS: [
-    'yufukaito.omt@gmail.com'
-  ],
+  DRIVE_FOLDER_ID: '1WHvLMAIS07EFAvW57dJ7Vlyiza1kidjk',   // OLD ORDER ロープレ録音
   SHEET_NAME: 'ロープレ記録',
   APP_TITLE: 'OLD ORDER ロープレ'
 };
@@ -29,54 +26,57 @@ const CONFIG = {
 /* ========== 入口 ========== */
 
 function doGet() {
-  const email = (Session.getActiveUser().getEmail() || '').toLowerCase();
-  if (!isAllowed_(email)) return denied_(email);
-
-  const t = HtmlService.createTemplateFromFile('Index');
-  t.email = email;
-  return t.evaluate()
+  return HtmlService.createHtmlOutputFromFile('Index')
     .setTitle(CONFIG.APP_TITLE)
     .addMetaTag('viewport', 'width=device-width, initial-scale=1, maximum-scale=1');
 }
 
-function isAllowed_(email) {
-  if (!email) return false;
-  return CONFIG.ALLOWED_EMAILS.map(function (e) { return String(e).toLowerCase().trim(); })
-                              .indexOf(email) !== -1;
+/* ========== 合言葉 ========== */
+
+function getPass_() {
+  return PropertiesService.getScriptProperties().getProperty('PASSCODE') || '';
 }
 
-function denied_(email) {
-  const who = email ? email : '（ログイン情報を取得できませんでした）';
-  return HtmlService.createHtmlOutput(
-    '<div style="font-family:sans-serif;padding:32px;max-width:520px;margin:0 auto;line-height:1.9">' +
-    '<h2 style="margin:0 0 12px">閲覧できません</h2>' +
-    '<p>このアプリはOLD ORDER社内のメンバー専用です。</p>' +
-    '<p style="font-size:13px;color:#666">ログイン中のアカウント：' + esc_(who) + '</p>' +
-    '<p style="font-size:13px;color:#666">社内の方でこの画面が出る場合は、統括に連絡してください。</p>' +
-    '</div>'
-  ).setTitle(CONFIG.APP_TITLE);
+function guard_(pass) {
+  const real = getPass_();
+  if (!real) throw new Error('合言葉が設定されていません。統括に連絡してください。');
+  if (String(pass || '') !== real) {
+    Utilities.sleep(1500);          // 総当たり対策
+    throw new Error('合言葉が違います');
+  }
 }
 
-function esc_(s) {
-  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+/** 画面のロック解除用 */
+function checkPass(pass) {
+  guard_(pass);
+  return true;
+}
+
+/** 合言葉を変えるとき、エディタから実行 */
+function setPasscode(code) {
+  if (!code) throw new Error('合言葉が空です');
+  PropertiesService.getScriptProperties().setProperty('PASSCODE', String(code));
+  Logger.log('合言葉を設定しました');
 }
 
 /* ========== データ受け渡し ========== */
 
-function getAppData() {
+function getAppData(pass) {
+  guard_(pass);
   return {
     personas: PERSONAS,
     modifiers: MODIFIERS,
     checklist: CHECKLIST,
-    folderReady: !!CONFIG.DRIVE_FOLDER_ID,
-    email: (Session.getActiveUser().getEmail() || '').toLowerCase()
+    staffNames: (typeof STAFF_NAMES !== 'undefined') ? STAFF_NAMES : [],
+    stores: (typeof STORES !== 'undefined') ? STORES : [],
+    folderReady: !!CONFIG.DRIVE_FOLDER_ID
   };
 }
 
 /* ========== 録音の保存 ========== */
 
-function uploadChunk(sessionId, index, b64) {
-  guard_();
+function uploadChunk(pass, sessionId, index, b64) {
+  guard_(pass);
   const tmp = tempFolder_();
   const bytes = Utilities.base64Decode(b64);
   tmp.createFile(Utilities.newBlob(bytes, 'application/octet-stream',
@@ -84,9 +84,9 @@ function uploadChunk(sessionId, index, b64) {
   return true;
 }
 
-function finalizeRecording(sessionId, totalChunks, meta) {
-  guard_();
-  if (!CONFIG.DRIVE_FOLDER_ID) throw new Error('DRIVE_FOLDER_ID が設定されていません。統括に連絡してください。');
+function finalizeRecording(pass, sessionId, totalChunks, meta) {
+  guard_(pass);
+  if (!CONFIG.DRIVE_FOLDER_ID) throw new Error('保存先フォルダが設定されていません。統括に連絡してください。');
 
   const tmp = tempFolder_();
   let bytes = [];
@@ -103,6 +103,7 @@ function finalizeRecording(sessionId, totalChunks, meta) {
   const mime = (meta && meta.mime) ? meta.mime : 'audio/webm';
   const name = [
     fmtDate_(new Date()),
+    (meta && meta.store) ? meta.store : '',
     (meta && meta.staff) ? meta.staff : '名前未入力',
     (meta && meta.persona) ? meta.persona.replace(/[\/\\]/g, '_') : ''
   ].filter(String).join('_') + '.' + ext;
@@ -122,10 +123,10 @@ function padNum_(n) { return ('000' + n).slice(-4); }
 
 /* ========== チェックシートの保存 ========== */
 
-function saveChecklist(p) {
-  guard_();
+function saveChecklist(pass, p) {
+  guard_(pass);
   const sh = sheet_();
-  const scores = p.scores || [];
+  const scores = (p && p.scores) ? p.scores : [];
   const total = scores.reduce(function (a, b) { return a + (Number(b) || 0); }, 0);
   const max = CHECKLIST.reduce(function (a, c) { return a + c.items.length; }, 0) * 3;
 
@@ -133,8 +134,7 @@ function saveChecklist(p) {
                 p.persona || '', p.modifier || '',
                 total, max, (max ? Math.round(total / max * 1000) / 10 : ''),
                 p.good || '', p.improve || '', p.next || '',
-                p.audioUrl || '', p.audioName || '',
-                (Session.getActiveUser().getEmail() || '')]
+                p.audioUrl || '', p.audioName || '']
                .concat(scores));
   return { ok: true, total: total, max: max, url: sh.getParent().getUrl() };
 }
@@ -150,7 +150,7 @@ function sheet_() {
   const sh = ss.getSheets()[0];
   const head = ['保存日時', '実施日', 'スタッフ名', '実施店舗', 'ロープレ担当者', 'お客様設定', '追加設定',
                 '合計', '満点', '達成率(%)', '良かった点', '改善が必要な点', '次回意識すること',
-                '録音URL', '録音ファイル名', '入力者'];
+                '録音URL', '録音ファイル名'];
   CHECKLIST.forEach(function (c) {
     c.items.forEach(function (it, i) { head.push(c.no + '-' + (i + 1) + ' ' + it); });
   });
@@ -162,16 +162,11 @@ function sheet_() {
   return sh;
 }
 
-function guard_() {
-  const email = (Session.getActiveUser().getEmail() || '').toLowerCase();
-  if (!isAllowed_(email)) throw new Error('権限がありません');
-}
-
 function fmtDate_(d) {
   return Utilities.formatDate(d, 'Asia/Tokyo', 'yyyyMMdd_HHmm');
 }
 
-/** 記録シートのURLを調べるとき用（スクリプトエディタから実行） */
+/** 記録シートのURLを調べるとき用（エディタから実行） */
 function showSheetUrl() {
   Logger.log(sheet_().getParent().getUrl());
 }

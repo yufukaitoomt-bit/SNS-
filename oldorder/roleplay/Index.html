@@ -80,14 +80,36 @@
   .ok { background:#e8f5e9; border:1px solid #a5d6a7; border-radius:8px; padding:12px; font-size:14px; }
   .ng { background:#ffebee; border:1px solid #ef9a9a; border-radius:8px; padding:12px; font-size:14px; }
   a { color:#1565c0; }
+
+  /* ロック画面 */
+  #lock { position:fixed; inset:0; background:var(--bg); z-index:99;
+          display:flex; align-items:center; justify-content:center; padding:20px; }
+  #lock .inner { width:100%; max-width:380px; background:#fff; border:1px solid var(--line);
+                 border-radius:10px; padding:26px 22px; }
+  #lock h2 { font-size:18px; margin:0 0 4px; letter-spacing:1px; }
+  #lock p { font-size:13px; color:#666; margin:0 0 16px; }
+  #lock input { width:100%; border:1.6px solid var(--line); border-radius:6px; padding:12px;
+                font-size:17px; text-align:center; letter-spacing:3px; }
+  #lock .err { color:#c62828; font-size:13px; margin-top:10px; min-height:18px; }
 </style>
 </head>
 <body>
+
+<div id="lock">
+  <div class="inner">
+    <h2>OLD ORDER ロープレ</h2>
+    <p>合言葉を入力してください</p>
+    <input type="password" id="pw" inputmode="text" autocomplete="off" placeholder="合言葉">
+    <div style="height:12px"></div>
+    <button class="btn" id="btn_unlock">入る</button>
+    <div class="err" id="lock_err"></div>
+  </div>
+</div>
+
 <div class="wrap">
 
   <div class="top">
     <h1>OLD ORDER ロープレ</h1>
-    <div class="me"><?= email ?></div>
   </div>
 
   <div id="warn"></div>
@@ -97,18 +119,10 @@
     <h2>実施情報</h2>
     <div class="row2">
       <div><label class="fl">実施日</label><input type="date" id="f_date"></div>
-      <div><label class="fl">スタッフ名</label><input type="text" id="f_staff" placeholder="ロープレを受ける人"></div>
+      <div><label class="fl">スタッフ名</label><span id="staff_slot"><input type="text" id="f_staff" placeholder="ロープレを受ける人"></span></div>
     </div>
     <label class="fl">実施店舗</label>
-    <select id="f_store">
-      <option value="">選んでください</option>
-      <option>原宿</option>
-      <option>裏原</option>
-      <option>大阪</option>
-      <option>名古屋</option>
-      <option>事務所</option>
-      <option>その他</option>
-    </select>
+    <select id="f_store"><option value="">選んでください</option></select>
     <label class="fl">ロープレ担当者</label>
     <input type="text" id="f_trainer" placeholder="お客様役・評価する人">
   </div>
@@ -169,20 +183,60 @@
 </div>
 
 <script>
-var DATA = null, AUDIO = {url:'', name:''};
+var DATA = null, AUDIO = {url:'', name:''}, PASS = '';
 var $ = function(id){ return document.getElementById(id); };
+
+/* ---------- 合言葉 ---------- */
+try { PASS = sessionStorage.getItem('oo_rp_pass') || ''; } catch(e) { PASS = ''; }
+
+function unlock(code){
+  $('lock_err').textContent = '';
+  $('btn_unlock').disabled = true;
+  $('btn_unlock').textContent = '確認中…';
+  return call('checkPass', code).then(function(){
+    PASS = code;
+    try { sessionStorage.setItem('oo_rp_pass', code); } catch(e) {}
+    $('lock').style.display = 'none';
+    boot();
+  }).catch(function(e){
+    $('lock_err').textContent = e.message || '合言葉が違います';
+    $('btn_unlock').disabled = false;
+    $('btn_unlock').textContent = '入る';
+    try { sessionStorage.removeItem('oo_rp_pass'); } catch(e2) {}
+    $('pw').value = ''; $('pw').focus();
+  });
+}
+
+$('btn_unlock').onclick = function(){ unlock($('pw').value.trim()); };
+$('pw').addEventListener('keydown', function(e){ if (e.key === 'Enter') $('btn_unlock').click(); });
+
+if (PASS) { unlock(PASS); } else { setTimeout(function(){ $('pw').focus(); }, 300); }
 
 function warn(html, cls){ $('warn').innerHTML = html ? '<div class="'+(cls||'ng')+'" style="margin-bottom:12px">'+html+'</div>' : ''; }
 
 /* ---------- 初期化 ---------- */
-$('f_date').value = new Date().toISOString().slice(0,10);
+function boot(){
+  $('f_date').value = new Date().toISOString().slice(0,10);
+  call('getAppData', PASS).then(function(d){
+    DATA = d;
+    $('s_count').textContent = 'お客様設定 ' + d.personas.length + '件 ／ 追加設定 ' + d.modifiers.length + '件（すべて均等）';
 
-google.script.run.withSuccessHandler(function(d){
-  DATA = d;
-  $('s_count').textContent = 'お客様設定 ' + d.personas.length + '件 ／ 追加設定 ' + d.modifiers.length + '件（すべて均等）';
-  buildChecklist();
-  if (!d.folderReady) warn('録音の保存先フォルダ（DRIVE_FOLDER_ID）が未設定です。録音はできますが保存できません。統括に連絡してください。');
-}).withFailureHandler(function(e){ warn('データの読み込みに失敗しました：' + e.message); }).getAppData();
+    // 実施店舗
+    var sel = $('f_store');
+    (d.stores && d.stores.length ? d.stores : ['原宿','裏原','大阪','名古屋','事務所','その他'])
+      .forEach(function(x){ var o=document.createElement('option'); o.textContent=x; sel.appendChild(o); });
+
+    // スタッフ名（名簿があればプルダウン）
+    if (d.staffNames && d.staffNames.length) {
+      var h = '<select id="f_staff"><option value="">選んでください</option>';
+      d.staffNames.forEach(function(n){ h += '<option>' + n + '</option>'; });
+      $('staff_slot').innerHTML = h + '</select>';
+    }
+
+    buildChecklist();
+    if (!d.folderReady) warn('録音の保存先フォルダが未設定です。録音はできますが保存できません。統括に連絡してください。');
+  }).catch(function(e){ warn('データの読み込みに失敗しました：' + e.message); });
+}
 
 /* ---------- ① ルーレット ---------- */
 function pick(a){ return a[Math.floor(Math.random()*a.length)]; }
@@ -299,12 +353,12 @@ async function upload(blob){
   try {
     for (var i=0;i<total;i++){
       var b64 = await toB64(blob.slice(i*CH, (i+1)*CH));
-      await call('uploadChunk', sid, i, b64);
+      await call('uploadChunk', PASS, sid, i, b64);
       $('up_msg').innerHTML = '<div class="ok">ドライブに保存しています… ' + (i+1) + ' / ' + total + '</div>';
     }
-    var meta = { ext:EXT, mime:(MIME||'audio/webm'),
+    var meta = { ext:EXT, mime:(MIME||'audio/webm'), store:$('f_store').value,
                  staff:$('f_staff').value.trim(), persona:$('slot').dataset.persona||'' };
-    var r = await call('finalizeRecording', sid, total, meta);
+    var r = await call('finalizeRecording', PASS, sid, total, meta);
     AUDIO = { url:r.url, name:r.name };
     $('up_msg').innerHTML = '<div class="ok"><b>ドライブに保存しました</b><br>' +
         r.name + '<br><a href="' + r.url + '" target="_blank">ドライブで開く</a></div>';
@@ -386,7 +440,7 @@ $('btn_save').onclick = function(){
   warn('');
 
   var b = $('btn_save'); b.disabled = true; b.textContent = '保存中…';
-  call('saveChecklist', {
+  call('saveChecklist', PASS, {
     date:$('f_date').value, staff:$('f_staff').value.trim(), store:$('f_store').value,
     trainer:$('f_trainer').value.trim(),
     persona:$('slot').dataset.persona, modifier:$('slot').dataset.modifier,
