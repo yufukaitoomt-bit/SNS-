@@ -69,6 +69,7 @@ function getAppData(pass) {
     checklist: CHECKLIST,
     staffNames: (typeof STAFF_NAMES !== 'undefined') ? STAFF_NAMES : [],
     stores: (typeof STORES !== 'undefined') ? STORES : [],
+    starts: (typeof STARTS !== 'undefined') ? STARTS : [],
     folderReady: !!CONFIG.DRIVE_FOLDER_ID
   };
 }
@@ -131,7 +132,7 @@ function saveChecklist(pass, p) {
   const max = CHECKLIST.reduce(function (a, c) { return a + c.items.length; }, 0) * 3;
 
   sh.appendRow([new Date(), p.date || '', p.staff || '', p.store || '', p.trainer || '',
-                p.persona || '', p.modifier || '',
+                p.persona || '', p.modifier || '', p.start || '',
                 total, max, (max ? Math.round(total / max * 1000) / 10 : ''),
                 p.good || '', p.improve || '', p.next || '',
                 p.audioUrl || '', p.audioName || '']
@@ -148,7 +149,7 @@ function sheet_() {
   const ss = SpreadsheetApp.create(CONFIG.SHEET_NAME);
   props.setProperty('SHEET_ID', ss.getId());
   const sh = ss.getSheets()[0];
-  const head = ['保存日時', '実施日', 'スタッフ名', '実施店舗', 'ロープレ担当者', 'お客様設定', '追加設定',
+  const head = ['保存日時', '実施日', 'スタッフ名', '実施店舗', 'ロープレ担当者', 'お客様設定', '追加設定', '開始タイミング',
                 '合計', '満点', '達成率(%)', '良かった点', '改善が必要な点', '次回意識すること',
                 '録音URL', '録音ファイル名'];
   CHECKLIST.forEach(function (c) {

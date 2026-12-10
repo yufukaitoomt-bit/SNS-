@@ -151,6 +151,11 @@
   <div class="card">
     <h2><span class="step">2</span>音声ファイル</h2>
 
+    <label class="fl">ロープレ開始タイミング</label>
+    <select id="f_start"><option value="">選んでください</option></select>
+
+    <div style="height:14px"></div>
+
     <div class="howto">
       <b>先にスマホのボイスメモで録ってください。</b>
       この画面では録音しません。画面を消しても止まらないので、20分の接客でも通しで録れます。
@@ -244,6 +249,11 @@ function boot(){
     var sel = $('f_store');
     (d.stores && d.stores.length ? d.stores : ['原宿','裏原','大阪','名古屋','事務所','その他'])
       .forEach(function(x){ var o=document.createElement('option'); o.textContent=x; sel.appendChild(o); });
+
+    // ロープレ開始タイミング
+    var sls = $('f_start');
+    (d.starts && d.starts.length ? d.starts : ['来店から','ファーストから','セカンドから','試着後から'])
+      .forEach(function(x){ var o=document.createElement('option'); o.textContent=x; sls.appendChild(o); });
 
     // スタッフ名（名簿があればプルダウン）
     if (d.staffNames && d.staffNames.length) {
@@ -458,7 +468,7 @@ function save_(){
     localStorage.setItem(KEY, JSON.stringify({
       t: Date.now(),
       date:$('f_date').value, staff:$('f_staff').value, store:$('f_store').value,
-      trainer:$('f_trainer').value, good:$('f_good').value,
+      trainer:$('f_trainer').value, start:$('f_start').value, good:$('f_good').value,
       improve:$('f_improve').value, next:$('f_next').value,
       persona:$('slot').dataset.persona || '', modifier:$('slot').dataset.modifier || '',
       pName:$('s_name').textContent, pCat:$('s_cat').textContent,
@@ -474,7 +484,7 @@ function restore_(){
   if (!d) return;
   if (Date.now() - (d.t || 0) > 86400000) { clear_(); return; }   // 1日たったら捨てる
 
-  ['date','staff','store','trainer','good','improve','next'].forEach(function(k){
+  ['date','staff','store','trainer','start','good','improve','next'].forEach(function(k){
     var el = $('f_' + k); if (el && d[k] != null) el.value = d[k];
   });
   if (d.persona){
@@ -558,6 +568,7 @@ $('btn_save').onclick = function(){
   if (!$('f_staff').value.trim()) miss.push('スタッフ名');
   if (!$('f_store').value) miss.push('実施店舗');
   if (!$('f_trainer').value.trim()) miss.push('ロープレ担当者');
+  if (!$('f_start').value) miss.push('ロープレ開始タイミング');
   if (UPLOADING) { warn('音声を送信中です。終わるまでお待ちください。'); return; }
   if (!AUDIO.url) miss.push('音声ファイル（ドライブへの保存まで終わっていません）');
   if (!$('slot').dataset.persona) miss.push('お客様設定（ルーレット）');
@@ -574,7 +585,7 @@ $('btn_save').onclick = function(){
   var b = $('btn_save'); b.disabled = true; b.textContent = '保存中…';
   call('saveChecklist', PASS, {
     date:$('f_date').value, staff:$('f_staff').value.trim(), store:$('f_store').value,
-    trainer:$('f_trainer').value.trim(),
+    trainer:$('f_trainer').value.trim(), start:$('f_start').value,
     persona:$('slot').dataset.persona, modifier:$('slot').dataset.modifier,
     scores:scores, good:$('f_good').value, improve:$('f_improve').value, next:$('f_next').value,
     audioUrl:AUDIO.url, audioName:AUDIO.name
