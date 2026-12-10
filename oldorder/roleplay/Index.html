@@ -46,17 +46,19 @@
   .detail li { margin:3px 0; font-size:14px; }
   .muted { font-size:12px; color:#777; }
 
-  /* 録音 */
-  .meterwrap { margin:12px 0 6px; }
-  .meter { height:14px; background:#e4e6e8; border-radius:7px; overflow:hidden; }
-  .meter > i { display:block; height:100%; width:0%; background:#2e7d32; transition:width .06s linear; }
-  .meter.hot > i { background:#c62828; }
-  .timer { font-variant-numeric:tabular-nums; font-size:30px; font-weight:800; text-align:center;
-           letter-spacing:2px; margin:4px 0; }
-  .recstate { text-align:center; font-size:12px; color:#777; min-height:18px; }
-  .dot { display:inline-block; width:9px; height:9px; border-radius:50%; background:#c62828;
-         margin-right:6px; animation:bl 1s infinite; }
-  @keyframes bl { 50% { opacity:.25; } }
+  /* 音声ファイル */
+  .pick { position:relative; display:block; text-align:center; border:2px dashed var(--line);
+          border-radius:10px; padding:24px 14px; font-size:15px; font-weight:700;
+          cursor:pointer; background:#fff; }
+  .pick.has { border-style:solid; border-color:#2e7d32; background:#f4fbf5; }
+  .pick .sub { display:block; font-size:12px; font-weight:400; color:#777; margin-top:6px; }
+  .pick input { position:absolute; opacity:0; pointer-events:none; width:0; height:0; }
+  .bar { height:10px; background:#e4e6e8; border-radius:5px; overflow:hidden; margin:12px 0 4px; }
+  .bar > i { display:block; height:100%; width:0%; background:#2e7d32; transition:width .2s linear; }
+  .howto { background:var(--bg); border-radius:8px; padding:12px 14px; font-size:13px; line-height:1.9; }
+  .howto b { display:block; margin-bottom:4px; }
+  .howto ol { margin:4px 0 0; padding-left:20px; }
+  .howto li { margin:2px 0; }
 
   /* チェックシート */
   .cat { border:1px solid var(--line); border-radius:8px; margin-bottom:10px; overflow:hidden; }
@@ -75,7 +77,9 @@
   .totalbar { position:fixed; left:0; right:0; bottom:0; background:#fff;
               border-top:1px solid var(--line); padding:10px 14px;
               display:flex; align-items:center; gap:12px; }
-  .totalbar .n { font-size:18px; font-weight:800; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .totalbar .n { font-size:15px; font-weight:800; line-height:1.35;
+                 font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .totalbar .n #answered { color:#555; font-weight:700; font-size:13px; }
   .totalbar button { flex:1; padding:13px; font-size:15px; }
   .ok { background:#e8f5e9; border:1px solid #a5d6a7; border-radius:8px; padding:12px; font-size:14px; }
   .ng { background:#ffebee; border:1px solid #ef9a9a; border-radius:8px; padding:12px; font-size:14px; }
@@ -143,22 +147,36 @@
     <p class="muted">※ロープレ用の架空の設定です。実際の接客では、年齢や性別でお客様のニーズを決めつけないこと。</p>
   </div>
 
-  <!-- ② 録音 -->
+  <!-- ② 音声ファイル -->
   <div class="card">
-    <h2><span class="step">2</span>録音</h2>
-    <div class="timer" id="t_time">00:00</div>
-    <div class="recstate" id="t_state">マイクの許可を求められたら「許可」を押してください</div>
-    <div class="meterwrap">
-      <div class="meter" id="meter"><i id="meter_i"></i></div>
-      <p class="muted" id="meter_msg" style="margin:4px 0 0">音を拾うとバーが動きます</p>
+    <h2><span class="step">2</span>音声ファイル</h2>
+
+    <div class="howto">
+      <b>先にスマホのボイスメモで録ってください。</b>
+      この画面では録音しません。画面を消しても止まらないので、20分の接客でも通しで録れます。
+      <ol>
+        <li>ボイスメモ（iPhone）／レコーダー（Android）で接客を録音する</li>
+        <li>録音を開き、共有 →「ファイルに保存」</li>
+        <li>下のボタンから、そのファイルを選ぶ</li>
+      </ol>
     </div>
-    <div class="row2">
-      <button class="btn rec" id="btn_rec">▶　録音開始</button>
-      <button class="btn stop" id="btn_stop" disabled>■　停止</button>
-    </div>
+
+    <div style="height:12px"></div>
+
+    <label class="pick" id="pick">
+      <span id="pick_t">音声ファイルを選ぶ</span>
+      <span class="sub" id="pick_s">m4a / mp3 / wav など。長さの制限はありません</span>
+      <input type="file" id="f_audio" accept="audio/*">
+    </label>
+
     <div style="height:10px"></div>
     <div id="up_msg"></div>
     <button class="btn ghost" id="btn_retry" style="display:none;margin-top:10px">もう一度アップロード</button>
+
+    <p class="muted" style="margin-top:10px">
+      選んだ時点で送信が始まります。送信中もチェックシートの入力を続けてください。
+      入力が終わる頃には送信も終わっています。
+    </p>
   </div>
 
   <!-- ③ チェックシート -->
@@ -179,7 +197,7 @@
 </div>
 
 <div class="totalbar">
-  <div class="n" id="total">0 / 0</div>
+  <div class="n"><span id="answered">0 / 0 項目</span><br><span id="total">0 / 0 点</span></div>
   <button class="btn" id="btn_save">保存する</button>
 </div>
 
@@ -238,7 +256,7 @@ function boot(){
     restore_();
     document.addEventListener('input', save_);
     document.addEventListener('change', save_);
-    if (!d.folderReady) warn('録音の保存先フォルダが未設定です。録音はできますが保存できません。統括に連絡してください。');
+    if (!d.folderReady) warn('音声の保存先フォルダが未設定です。ファイルを選んでも保存できません。統括に連絡してください。');
   }).catch(function(e){ warn('データの読み込みに失敗しました：' + e.message); });
 }
 
@@ -273,92 +291,79 @@ $('btn_spin').onclick = function(){
   }, 55);
 };
 
-/* ---------- ② 録音 ---------- */
-var MIME = '', EXT = 'webm';
-(function(){
-  var cands = [['audio/webm;codecs=opus','webm'],['audio/webm','webm'],
-               ['audio/mp4','m4a'],['audio/mpeg','mp3']];
-  for (var i=0;i<cands.length;i++){
-    if (window.MediaRecorder && MediaRecorder.isTypeSupported(cands[i][0])) { MIME=cands[i][0]; EXT=cands[i][1]; break; }
-  }
-})();
+/* ---------- ② 音声ファイル ---------- */
+var PICKED = null;          /* 選ばれた File */
+var UPLOADING = false;      /* 送信中フラグ（保存ボタンの制御に使う） */
+var MAXMB = 200;            /* これを超えたら分けて録ってもらう */
 
-var rec = null, chunks = [], stream = null, t0 = 0, tiv = null, ac = null, raf = null;
-var lastBlob = null, lastDur = 0;
-
-function fmt(ms){
-  var s = Math.floor(ms/1000);
+function fmtDur(sec){
+  if (!isFinite(sec) || sec <= 0) return '';
+  var s = Math.round(sec);
   return ('0'+Math.floor(s/60)).slice(-2) + ':' + ('0'+(s%60)).slice(-2);
 }
+function mb(bytes){ return (bytes/1048576).toFixed(1) + 'MB'; }
 
-$('btn_rec').onclick = async function(){
-  if (!window.MediaRecorder) { warn('このブラウザは録音に対応していません。Chrome または Safari の最新版をお使いください。'); return; }
-  try {
-    stream = await navigator.mediaDevices.getUserMedia({ audio:{
-      echoCancellation:false, noiseSuppression:false, autoGainControl:true, channelCount:1
-    }});
-  } catch(e){ warn('マイクを使えません：' + e.message + '<br>ブラウザの設定でマイクを許可してください。'); return; }
+/* 拡張子は選ばれたファイルの実物から取る。無ければ MIME から推測する */
+function extOf(file){
+  var nm = String(file.name || '');
+  var e = nm.indexOf('.') >= 0 ? nm.split('.').pop().toLowerCase().replace(/[^a-z0-9]/g,'') : '';
+  if (e && e.length <= 5) return e;
+  var t = String(file.type || '').toLowerCase();
+  if (t.indexOf('mp4') >= 0 || t.indexOf('m4a') >= 0 || t.indexOf('aac') >= 0) return 'm4a';
+  if (t.indexOf('mpeg') >= 0 || t.indexOf('mp3') >= 0) return 'mp3';
+  if (t.indexOf('wav') >= 0) return 'wav';
+  if (t.indexOf('3gp') >= 0) return '3gp';
+  if (t.indexOf('ogg') >= 0) return 'ogg';
+  if (t.indexOf('webm') >= 0) return 'webm';
+  return 'm4a';
+}
+
+/* 長さを読む。読めない形式もあるので失敗しても進める */
+function readDuration(file){
+  return new Promise(function(res){
+    var url = '', au = document.createElement('audio');
+    var done = function(v){ if (url) { try { URL.revokeObjectURL(url); } catch(e){} } res(v); };
+    var to = setTimeout(function(){ done(0); }, 4000);
+    au.preload = 'metadata';
+    au.onloadedmetadata = function(){ clearTimeout(to); done(au.duration || 0); };
+    au.onerror = function(){ clearTimeout(to); done(0); };
+    try { url = URL.createObjectURL(file); au.src = url; } catch(e){ clearTimeout(to); done(0); }
+  });
+}
+
+$('f_audio').onchange = async function(){
+  var file = this.files && this.files[0];
+  if (!file) return;
   warn('');
+  AUDIO = { url:'', name:'' };
+  save_();
 
-  // レベルメーター
-  ac = new (window.AudioContext||window.webkitAudioContext)();
-  var src = ac.createMediaStreamSource(stream), an = ac.createAnalyser();
-  an.fftSize = 1024; src.connect(an);
-  var buf = new Uint8Array(an.fftSize), quiet = 0;
-  (function loop(){
-    an.getByteTimeDomainData(buf);
-    var peak = 0;
-    for (var i=0;i<buf.length;i++){ var v = Math.abs(buf[i]-128)/128; if (v>peak) peak = v; }
-    var pct = Math.min(100, Math.round(peak*180));
-    $('meter_i').style.width = pct + '%';
-    $('meter').className = 'meter' + (pct > 92 ? ' hot' : '');
-    if (pct < 3) { quiet++; } else { quiet = 0; }
-    $('meter_msg').textContent = quiet > 150 ? '音を拾えていません。マイクの向きと距離を確認してください'
-                               : (pct > 92 ? '音が大きすぎます。少し離れてください' : '音を拾っています');
-    raf = requestAnimationFrame(loop);
-  })();
+  if (file.size > MAXMB*1048576){
+    PICKED = null;
+    $('pick').className = 'pick';
+    $('up_msg').innerHTML = '<div class="ng"><b>ファイルが大きすぎます（' + mb(file.size) + '）。</b><br>' +
+      '分けて録り直してください。</div>';
+    setSaveState();
+    return;
+  }
 
-  chunks = [];
-  rec = new MediaRecorder(stream, MIME ? { mimeType:MIME, audioBitsPerSecond:64000 } : undefined);
-  rec.ondataavailable = function(e){ if (e.data && e.data.size) chunks.push(e.data); };
-  rec.onstop = onStopped;
-  rec.start(1000);
+  PICKED = file;
+  var dur = await readDuration(file);
+  var durTxt = fmtDur(dur);
+  $('pick').className = 'pick has';
+  $('pick_t').textContent = '別のファイルに変える';
+  $('pick_s').textContent = file.name + '（' + mb(file.size) + (durTxt ? '・' + durTxt : '') + '）';
+  $('up_msg').innerHTML = '<div class="ok"><b>' + file.name + '</b><br>' +
+    mb(file.size) + (durTxt ? '　長さ ' + durTxt : '') +
+    '<br>※違うファイルなら選び直してください</div>';
 
-  t0 = Date.now();
-  tiv = setInterval(function(){ $('t_time').textContent = fmt(Date.now()-t0); }, 200);
-  $('t_state').innerHTML = '<span class="dot"></span>録音中';
-  $('btn_rec').disabled = true; $('btn_stop').disabled = false;
-  $('up_msg').innerHTML = '';
+  upload(file);
 };
 
 $('btn_retry').onclick = function(){
-  if (!lastBlob) { warn('録音データが残っていません。もう一度録音してください。'); return; }
-  $('up_msg').innerHTML = '<div class="ok">ドライブに保存しています…</div>';
-  upload(lastBlob);
+  if (!PICKED) { warn('ファイルが選ばれていません。もう一度「音声ファイルを選ぶ」から選んでください。'); return; }
+  upload(PICKED);
 };
-
-$('btn_stop').onclick = function(){
-  if (rec && rec.state !== 'inactive') rec.stop();
-  $('btn_stop').disabled = true;
-};
-
-function cleanup(){
-  clearInterval(tiv); cancelAnimationFrame(raf);
-  if (stream) stream.getTracks().forEach(function(t){ t.stop(); });
-  if (ac) { try { ac.close(); } catch(e){} }
-  $('meter_i').style.width = '0%';
-  $('meter_msg').textContent = '音を拾うとバーが動きます';
-}
-
-function onStopped(){
-  cleanup();
-  $('t_state').textContent = '停止しました';
-  lastBlob = new Blob(chunks, { type: MIME || 'audio/webm' });
-  lastDur = Date.now() - t0;
-  $('up_msg').innerHTML = '<div class="ok">録音：' + fmt(lastDur) +
-      '（' + (lastBlob.size/1048576).toFixed(1) + 'MB）<br>ドライブに保存しています…</div>';
-  upload(lastBlob);
-}
 
 function sleep(ms){ return new Promise(function(r){ setTimeout(r, ms); }); }
 
@@ -376,17 +381,27 @@ async function callRetry(fn){
   throw last;
 }
 
-async function upload(blob){
-  var CH = 2*1024*1024, total = Math.ceil(blob.size/CH) || 1;
+async function upload(file){
+  if (UPLOADING) return;
+  var CH = 2*1024*1024;                                   /* 2MBずつ。全体を一度にbase64にしない */
+  var total = Math.ceil(file.size/CH) || 1;
   var sid = String(Date.now()) + Math.floor(Math.random()*1000);
+  UPLOADING = true;
+  setSaveState();
   $('btn_retry').style.display = 'none';
+  $('f_audio').disabled = true;
+
+  var head = '<div class="ok"><b>' + file.name + '</b><br>';
   try {
     for (var i=0;i<total;i++){
-      var b64 = await toB64(blob.slice(i*CH, (i+1)*CH));
+      var b64 = await toB64(file.slice(i*CH, (i+1)*CH));
       await callRetry('uploadChunk', PASS, sid, i, b64);
-      $('up_msg').innerHTML = '<div class="ok">ドライブに保存しています… ' + (i+1) + ' / ' + total + '</div>';
+      var pct = Math.round((i+1)/total*100);
+      $('up_msg').innerHTML = head + '送信中… ' + pct + '%（' + (i+1) + ' / ' + total + '）' +
+        '<div class="bar"><i style="width:' + pct + '%"></i></div>' +
+        'このまま下のチェックシートを入力して構いません。</div>';
     }
-    var meta = { ext:EXT, mime:(MIME||'audio/webm'), store:$('f_store').value,
+    var meta = { ext:extOf(file), mime:(file.type || 'audio/m4a'), store:$('f_store').value,
                  staff:$('f_staff').value.trim(), persona:$('slot').dataset.persona||'' };
     var r = await callRetry('finalizeRecording', PASS, sid, total, meta);
     AUDIO = { url:r.url, name:r.name };
@@ -394,13 +409,24 @@ async function upload(blob){
     $('up_msg').innerHTML = '<div class="ok"><b>ドライブに保存しました</b><br>' +
         r.name + '<br><a href="' + r.url + '" target="_blank">ドライブで開く</a></div>';
   } catch(e){
-    $('up_msg').innerHTML = '<div class="ng"><b>録音が保存できていないため提出できません。</b><br>' +
+    $('up_msg').innerHTML = '<div class="ng"><b>音声が保存できていないため提出できません。</b><br>' +
         e.message + '<br>下の「もう一度アップロード」を押してください。' +
-        '録り直す必要はありません。<br>何度やっても失敗する場合は、電波の良い場所で試してください。</div>';
+        '録り直す必要はありません。ファイルは端末に残っています。<br>' +
+        '何度やっても失敗する場合は、電波の良い場所で試してください。</div>';
     $('btn_retry').style.display = 'block';
   } finally {
-    $('btn_rec').disabled = false;
+    UPLOADING = false;
+    $('f_audio').disabled = false;
+    setSaveState();
   }
+}
+
+/* 送信が終わるまで保存ボタンは押せない */
+function setSaveState(){
+  var b = $('btn_save');
+  if (!b || b.textContent === '保存しました') return;
+  if (UPLOADING){ b.disabled = true; b.textContent = '送信中…'; }
+  else { b.disabled = false; b.textContent = '保存する'; }
 }
 
 function toB64(part){
@@ -463,13 +489,17 @@ function restore_(){
   }
   if (d.audio && d.audio.url){
     AUDIO = d.audio;
-    $('up_msg').innerHTML = '<div class="ok"><b>録音は保存済みです</b><br>' + (AUDIO.name||'') +
+    $('pick').className = 'pick has';
+    $('pick_t').textContent = '別のファイルに変える';
+    $('pick_s').textContent = AUDIO.name || '';
+    $('up_msg').innerHTML = '<div class="ok"><b>音声は保存済みです</b><br>' + (AUDIO.name||'') +
       '<br><a href="' + AUDIO.url + '" target="_blank">ドライブで開く</a></div>';
   } else {
-    // 画面を閉じると録音データ（音声そのもの）は消えます。入力内容だけが残ります。
-    $('up_msg').innerHTML = '<div class="ng"><b>録音はやり直しが必要です</b><br>' +
-      '入力内容は残っていますが、音声データは画面を閉じた時点で消えています。' +
-      'もう一度「▶ 録音開始」から録ってください。</div>';
+    // 画面を閉じると選択中のファイルは外れます。音声そのものは端末に残っています。
+    $('up_msg').innerHTML = '<div class="ng"><b>音声ファイルを選び直してください</b><br>' +
+      '入力内容は残っていますが、送信が終わる前に画面が閉じられています。' +
+      '録音は端末に残っているので、録り直す必要はありません。' +
+      'もう一度「音声ファイルを選ぶ」から同じファイルを選んでください。</div>';
   }
   (d.scores || []).forEach(function(v, i){
     if (!v) return;
@@ -516,7 +546,10 @@ function recalc(){
   DATA.checklist.forEach(function(c, ci){
     $('sc'+ci).textContent = (per[ci]||0) + ' / ' + (c.items.length*3);
   });
-  $('total').textContent = total + ' / ' + (N*3);
+  var answered = 0;
+  for (var j=0;j<N;j++){ if (document.querySelector('input[name=q' + j + ']:checked')) answered++; }
+  $('answered').textContent = '回答済み ' + answered + ' / ' + N + ' 項目';
+  $('total').textContent = total + ' / ' + (N*3) + ' 点';
 }
 
 /* ---------- 保存 ---------- */
@@ -525,7 +558,8 @@ $('btn_save').onclick = function(){
   if (!$('f_staff').value.trim()) miss.push('スタッフ名');
   if (!$('f_store').value) miss.push('実施店舗');
   if (!$('f_trainer').value.trim()) miss.push('ロープレ担当者');
-  if (!AUDIO.url) miss.push('録音（ドライブへの保存まで終わっていません）');
+  if (UPLOADING) { warn('音声を送信中です。終わるまでお待ちください。'); return; }
+  if (!AUDIO.url) miss.push('音声ファイル（ドライブへの保存まで終わっていません）');
   if (!$('slot').dataset.persona) miss.push('お客様設定（ルーレット）');
   var scores = [], blank = 0;
   for (var i=0;i<N;i++){
