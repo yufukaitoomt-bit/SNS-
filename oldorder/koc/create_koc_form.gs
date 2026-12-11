@@ -16,6 +16,7 @@ const SHOPS = [
   '裏原店',
   '大阪南堀江店',
   '名古屋PARCO店',
+  '大阪POPUP',
   'オンラインストア（EC）'
 ];
 
@@ -51,7 +52,8 @@ function createKocForm() {
     '────────────────────\n' +
     '■ 投稿の二次利用について\n' +
     '────────────────────\n' +
-    'ご応募いただいた投稿は、当社の広告・SNS・ウェブサイト・店頭等で\n' +
+    'ご応募いただいた投稿は、株式会社マニアジャパン（以下、「当社」）の\n' +
+    '広告・SNS・ウェブサイト・店頭等で\n' +
     '利用させていただく場合があります。詳しい条件はフォーム内に記載しています。\n' +
     '\n' +
     '────────────────────\n' +
@@ -61,6 +63,7 @@ function createKocForm() {
     '　・クーポンの発行とお送り\n' +
     '　・応募内容の確認とご連絡\n' +
     '　・投稿の二次利用についてのご連絡\n' +
+    '　・未成年者の応募における親権者（法定代理人）の同意確認\n' +
     '法令に基づく場合を除き、第三者には提供しません。'
   );
 
@@ -126,10 +129,10 @@ function createKocForm() {
         '以下の内容をご確認のうえ、ご承諾いただける場合は「承諾する」をお選びください。\n' +
         '\n' +
         '【利用するもの】ご応募いただいた投稿の映像・画像・音声・本文\n' +
-        '【利用する人】株式会社OLD ORDER および当社が委託する事業者\n' +
+        '【利用する人】株式会社マニアジャパンおよび当社が委託する事業者\n' +
         '【利用する場所】当社の広告（SNS広告・ウェブ広告を含む）、公式SNS、\n' +
         '　　　　　　　　ウェブサイト、オンラインストア、店頭の映像・印刷物、展示会\n' +
-        '【利用する期間】ご応募の日から3年間\n' +
+        '【利用する期間】ご応募の日から1年間\n' +
         '【編集について】長さの調整、トリミング、文字やロゴの追加など、\n' +
         '　　　　　　　　内容の趣旨を変えない範囲での編集を行う場合があります\n' +
         '【対価】このクーポン以外のお支払いはありません\n' +
@@ -157,26 +160,45 @@ function createKocForm() {
       ])
       .setRequired(true);
 
-  // 11. 年齢
-  form.addMultipleChoiceItem()
+  // 11. 年齢（ここで分岐する。このページの最後の設問にすること）
+  const ageItem = form.addMultipleChoiceItem()
       .setTitle('ご年齢')
       .setHelpText('18歳未満の方は、保護者の方の同意が必要です')
-      .setChoiceValues(['18歳以上', '18歳未満'])
       .setRequired(true);
 
+  // 12-A. 18歳未満の方だけに表示するページ（どちらも必須）
+  const minorPage = form.addPageBreakItem()
+      .setTitle('保護者の方の同意について')
+      .setHelpText(
+        '18歳未満の方のご応募には、保護者の方（親権者）の同意が必要です。\n' +
+        '同意が確認できない場合、クーポンのお渡しとご投稿の利用はいたしません。'
+      );
+
   form.addMultipleChoiceItem()
-      .setTitle('【18歳未満の方のみ】保護者の方の同意を得ていますか')
+      .setTitle('保護者の方の同意を得ていますか')
       .setChoiceValues(['同意を得ている', 'まだ得ていない'])
-      .setRequired(false);
+      .setRequired(true);
 
   form.addTextItem()
-      .setTitle('【18歳未満の方のみ】保護者の方のお名前')
-      .setRequired(false);
+      .setTitle('保護者の方のお名前')
+      .setHelpText('同意をいただいた保護者の方のお名前をご記入ください')
+      .setRequired(true);
 
-  // 12. 自由記入
+  // 12-B. 最後のページ（全員）
+  const lastPage = form.addPageBreakItem().setTitle('最後に');
+
   form.addParagraphTextItem()
       .setTitle('その他、ご連絡事項があればご記入ください')
       .setRequired(false);
+
+  // 年齢の回答で行き先を分ける
+  ageItem.setChoices([
+    ageItem.createChoice('18歳以上', lastPage),
+    ageItem.createChoice('18歳未満', minorPage)
+  ]);
+
+  // 18歳未満のページを終えたら最後のページへ
+  minorPage.setGoToPage(lastPage);
 
   form.setConfirmationMessage(
     'ご応募ありがとうございました。\n' +
