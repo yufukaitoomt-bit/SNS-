@@ -2,13 +2,13 @@
  * OLD ORDER KOC投稿キャンペーン 応募フォーム生成
  * script.google.com に貼り付けて createKocForm() を実行
  *
- * ★実行前に下の REF_URLS を実際のリール3本のURLに差し替えてください
  */
 
+/* フォームの説明に載せる参考動画。3本とも確定済み（2026年12月11日） */
 const REF_URLS = [
   'https://vt.tiktok.com/ZSsQJgKau/',
-  'https://www.instagram.com/reel/YYYYYYYYYYY/',
-  'https://www.instagram.com/reel/ZZZZZZZZZZZ/'
+  'https://vt.tiktok.com/ZSG2eM9wJ/',
+  'https://youtu.be/6XXW9CB_aDk'
 ];
 
 const SHOPS = [
