@@ -3,6 +3,16 @@
 店舗でクーポンを使うときに、コードが使えるかを確認して、その場で使用済みにするためのページです。
 Googleのサーバーで動くので、統括が休みの日でも土日でも動きます。
 
+**稼働中（2026年12月11日〜）**
+
+| | |
+| --- | --- |
+| 照合ページ（店舗に配るURL） | https://script.google.com/macros/s/AKfycbyRfCz043rt2wpE6Gijr4ra3FVW6Kw8Cfr8XuxAZglwkG1g-7m-XSD8inR7gdBdDxlYxQ/exec |
+| 管理シート | https://docs.google.com/spreadsheets/d/1cO4HP4ZEpo34yPMF0KVfOtYldPMR5Oxn2pNHMFRAILs/edit |
+| スクリプト | https://script.google.com/d/1gd0tudpnqBr9nslDfYTjkUlr3cGxJ2VQ-o5dF2BEe1-iwMThVeIMxy31/edit |
+
+以下は、作り直すときの手順です。
+
 ---
 
 ## 1. 作るもの
@@ -23,14 +33,21 @@ Googleのサーバーで動くので、統括が休みの日でも土日でも�
 Googleドライブで新しいスプレッドシートを作り、名前を「OLD ORDER 投稿クーポン 管理シート」にします。
 URLの `/d/` と `/edit` の間がシートIDです。控えておきます。
 
+**ファイル → 設定 → タイムゾーンを「(GMT+09:00) 東京」、ロケールを「日本」にしてください。**
+新規作成したシートは Etc/GMT で作られます。
+
 ### ② Apps Scriptを作る
 
-1. script.google.com で新しいプロジェクトを作る
+1. script.google.com で**独立したプロジェクト**を作る
+   - シートの「拡張機能 → Apps Script」から作ってはいけません。シートに紐づいたスクリプトにすると、
+     ページを開いた匿名のお客様・スタッフに管理シートの閲覧権が要求されて403になります。
+     お客様の氏名とメールが入るシートなので公開できません
 2. `コード.gs` の中身を全部消して、`Code.gs` を貼り付ける
 3. 左の「ファイル」の＋から **HTML** を選び、名前を `Index` にして、`Index.html` を貼り付ける
 4. 左の歯車（プロジェクトの設定）→ **タイムゾーンを「(GMT+09:00) 東京」にする**
    - ここが東京以外だと、有効期限の判定が1日ずれます
    - `appsscript.json` を直接編集できる場合は `"timeZone": "Asia/Tokyo"` が入っていればOKです（同梱しています）
+   - claspで作り直すと、`clasp create` のたびに timeZone が America/New_York に戻ります。作成後に必ず確認してください
 5. 同じ画面の スクリプト プロパティ → プロパティを追加
    - プロパティ `SHEET_ID`
    - 値　　　　 ①で控えたシートID
@@ -56,6 +73,10 @@ URLの `/d/` と `/edit` の間がシートIDです。控えておきます。
 管理シートの中身を直接見ることもできません。
 
 出てきたURLを各店に配ります。
+
+**claspだけではデプロイが完結しません。** マニフェストに `ANYONE_ANONYMOUS` が入っていても、
+API経由のデプロイでは承認が通らず403になります。エディタで
+**デプロイを管理 → 編集 → デプロイ → アクセスを承認** を一度だけ本人が押す必要があります。
 
 ---
 
