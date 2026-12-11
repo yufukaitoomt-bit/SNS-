@@ -93,13 +93,13 @@ function createKocForm() {
 
   // 5. 投稿先
   form.addMultipleChoiceItem()
-      .setTitle('投稿したSNS')
+      .setTitle('投稿するSNS')
       .setChoiceValues(['Instagram（リール）', 'TikTok', '両方'])
       .setRequired(true);
 
   // 6. アカウント
   form.addTextItem()
-      .setTitle('投稿したアカウント名（@から入力してください）')
+      .setTitle('投稿するアカウント名（@から入力してください）')
       .setHelpText('例）@oldorder_taro')
       .setRequired(true);
 
@@ -151,11 +151,11 @@ function createKocForm() {
 
   // 10. 第三者の写り込み
   form.addMultipleChoiceItem()
-      .setTitle('投稿に、ご本人以外の方が写っていますか')
+      .setTitle('投稿に、ご本人以外の方が写る予定はありますか')
       .setChoiceValues([
-        '写っていない',
-        '写っている（その方から二次利用の同意をもらっている）',
-        '写っている（まだ同意をもらっていない）'
+        '写らない',
+        '写る（その方から二次利用の同意をもらう）',
+        '写る（まだ同意をもらっていない）'
       ])
       .setRequired(true);
 
@@ -170,17 +170,19 @@ function createKocForm() {
       .setTitle('保護者の方の同意について')
       .setHelpText(
         '18歳未満の方のご応募には、保護者の方（親権者）の同意が必要です。\n' +
-        '同意が確認できない場合、クーポンのお渡しとご投稿の利用はいたしません。'
+        '\n' +
+        '下の欄に保護者の方のお名前をご記入いただくことで、\n' +
+        '保護者の方が次の2つに同意されたものとして取り扱います。\n' +
+        '　・このキャンペーンへのご応募\n' +
+        '　・ご投稿の二次利用（前のページに記載した条件のとおり）\n' +
+        '\n' +
+        '必ず保護者の方にご確認のうえ、ご記入ください。\n' +
+        'お名前のご記入がない場合、クーポンのお渡しとご投稿の利用はいたしません。'
       );
-
-  form.addMultipleChoiceItem()
-      .setTitle('保護者の方の同意を得ていますか')
-      .setChoiceValues(['同意を得ている', 'まだ得ていない'])
-      .setRequired(true);
 
   form.addTextItem()
       .setTitle('保護者の方のお名前')
-      .setHelpText('同意をいただいた保護者の方のお名前をご記入ください')
+      .setHelpText('ご記入をもって、保護者の方の同意をいただいたものとして取り扱います')
       .setRequired(true);
 
   // 12-B. 最後のページ（全員）
