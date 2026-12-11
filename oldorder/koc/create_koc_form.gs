@@ -25,6 +25,7 @@ function createKocForm() {
   form.setDescription(
     'OLD ORDERでご購入いただいた商品を動画で投稿してくださった方に、\n' +
     '次回のお買い物で使える 30%OFFクーポン（有効期限3か月・割引の上限なし）をお渡しします。\n' +
+    'クーポンはお一人につき1枚です。InstagramとTikTokの両方に投稿いただいた場合も1枚となります。\n' +
     '\n' +
     '────────────────────\n' +
     '■ 応募の流れ\n' +
@@ -98,6 +99,7 @@ function createKocForm() {
   // 5. 投稿先
   form.addMultipleChoiceItem()
       .setTitle('投稿するSNS')
+      .setHelpText('両方に投稿いただいた場合も、クーポンは1枚です')
       .setChoiceValues(['Instagram（リール）', 'TikTok', '両方'])
       .setRequired(true);
 

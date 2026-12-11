@@ -87,7 +87,8 @@ body{font-family:"Noto Sans CJK JP","Noto Sans JP","Hiragino Sans",sans-serif;
       <div class="big">30%OFF</div>
       <div class="cond">次回のお買い物で使えます<br>
       有効期限 発行から3か月／割引の上限はありません<br>
-      他の割引との併用はできません／おひとり様 月1枚まで</div>
+      他の割引との併用はできません／おひとり様 月1枚まで<br>
+      両方のSNSに投稿された場合もクーポンは1枚です</div>
     </div>
     <div class="qrwrap">QRPLACE CAPPLACE</div>
   </div>

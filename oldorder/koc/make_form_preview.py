@@ -15,6 +15,7 @@ TMP = "/tmp/claude-0/s/813368563657/scratchpad/formprev.html"
 
 DESC = """OLD ORDERでご購入いただいた商品を動画で投稿してくださった方に、
 次回のお買い物で使える 30%OFFクーポン（有効期限3か月・割引の上限なし）をお渡しします。
+クーポンはお一人につき1枚です。InstagramとTikTokの両方に投稿いただいた場合も1枚となります。
 
 ────────────────────
 ■ 応募の流れ
@@ -82,7 +83,8 @@ PAGE1 = [
                                   "名古屋PARCO店", "オンラインストア（EC）"], True),
     ("date", "ご購入日", "", [], True),
     ("text", "ご購入いただいた商品名", "例）Turbo GT / White Silver", [], True),
-    ("radio", "投稿するSNS", "", ["Instagram（リール）", "TikTok", "両方"], True),
+    ("radio", "投稿するSNS", "両方に投稿いただいた場合も、クーポンは1枚です",
+     ["Instagram（リール）", "TikTok", "両方"], True),
     ("text", "投稿するアカウント名（@から入力してください）",
      "このアカウントからのご投稿を探します。お間違いのないようご記入ください。\n例）@oldorder_taro",
      [], True),
