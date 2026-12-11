@@ -9,15 +9,17 @@
 
 準備はすべて整っている。残っているのは**クーポンの発行方法の承認（代表）**のみ。承認が下りれば、コードを発行して店舗に配るだけで開始できる。
 
-| もの | 状態 | 場所 |
-| --- | --- | --- |
-| 応募フォーム | 公開済み・受付中 | https://docs.google.com/forms/d/e/1FAIpQLSef8TYIeaL7pk5w_dy4egNUXTvblrpByCcbwbzowA8QSWUOlQ/viewform |
-| 回答一覧（統括のみ） | 作成済み | https://docs.google.com/spreadsheets/d/1-uhBZdN2sqfRhn80Kk5FV6yryV23-ttpe1jjBZxI7BE/edit |
-| クーポン照合ページ | 本番稼働中 | https://script.google.com/macros/s/AKfycbyRfCz043rt2wpE6Gijr4ra3FVW6Kw8Cfr8XuxAZglwkG1g-7m-XSD8inR7gdBdDxlYxQ/exec |
-| コード管理シート（統括のみ） | 作成済み・見出しのみ | https://docs.google.com/spreadsheets/d/1cO4HP4ZEpo34yPMF0KVfOtYldPMR5Oxn2pNHMFRAILs/edit |
-| 店内POP（QR入り） | 印刷可 | 店内POP_投稿クーポン.pdf |
-| 店舗スタッフ用カード | 印刷可 | 店舗スタッフ用カード_クーポン照合.pdf |
-| 発送完了メールの文面 | 貼るだけ | 「文面と手順」5 |
+- 応募フォーム（公開済み・受付中）
+  - https://docs.google.com/forms/d/e/1FAIpQLSef8TYIeaL7pk5w_dy4egNUXTvblrpByCcbwbzowA8QSWUOlQ/viewform
+- 回答一覧（作成済み。統括のみ）
+  - https://docs.google.com/spreadsheets/d/1-uhBZdN2sqfRhn80Kk5FV6yryV23-ttpe1jjBZxI7BE/edit
+- クーポン照合ページ（本番稼働中）
+  - https://script.google.com/macros/s/AKfycbyRfCz043rt2wpE6Gijr4ra3FVW6Kw8Cfr8XuxAZglwkG1g-7m-XSD8inR7gdBdDxlYxQ/exec
+- コード管理シート（作成済み・見出しのみ。統括のみ）
+  - https://docs.google.com/spreadsheets/d/1cO4HP4ZEpo34yPMF0KVfOtYldPMR5Oxn2pNHMFRAILs/edit
+- 店内POP（QR入り・印刷可）：店内POP_投稿クーポン.pdf
+- 店舗スタッフ用カード（印刷可）：店舗スタッフ用カード_クーポン照合.pdf
+- 発送完了メールの文面（貼るだけ）：「文面と手順」5
 
 **フォームはすでに受付が開いている。** POPを貼った時点で本番が始まる。開始のタイミングは統括が決めること。
 
@@ -34,7 +36,7 @@
 - 景品表示法（ステマ規制）に直接かかる施策であるため、本SOPから外れた運用をしないこと。
 - 次の2つは別の話である。混同しないこと。
   - **お客様の投稿そのもの**（お客様のアカウント上にあるもの）。投稿内容を指定しなければ、当社の表示にはあたらない。「投稿してください」「タグを付けてください」は可、「こう書いてください」は不可。指定した時点で、お客様の投稿が当社の表示とみなされ、ステマ規制の対象になる。
-  - **当社がその投稿を使うこと**（引用・リポート・広告配信・サイト掲載）。使うこと自体は問題ない。ただし使った時点で当社の表示になるため、対価関係の明示が必要になる。二次利用の条件は付録Bのとおりで、承諾をいただいた投稿だけを使う。
+  - **当社がその投稿を使うこと**（引用・リポスト・広告配信・サイト掲載）。使うこと自体は問題ない。ただし使った時点で当社の表示になるため、対価関係の明示が必要になる。二次利用の条件は付録Bのとおりで、承諾をいただいた投稿だけを使う。
 - 当社が使う場合は、形を問わず当社側に対価関係を明示すること。例外は認めない。
 - 割引率、有効期限、発行枚数などの条件を現場判断で変更しないこと。変更は統括の承認を要する。
 
