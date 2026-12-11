@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>OLD ORDER クーポン照合</title>
+<style>
+  :root { --bg:#f4f4f5; --line:#d9d9de; --ink:#111; --muted:#6b6b72;
+          --ok:#0b7d3b; --okbg:#eaf6ee; --ng:#b3261e; --ngbg:#fdecea;
+          --warn:#8a6100; --warnbg:#fdf4e3; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body { margin:0; background:var(--bg); color:var(--ink);
+         font-family:-apple-system,BlinkMacSystemFont,'Hiragino Sans','Noto Sans JP',sans-serif;
+         font-size:16px; line-height:1.6; padding:0 0 40px; }
+  .wrap { max-width:520px; margin:0 auto; padding:16px; }
+  h1 { font-size:17px; letter-spacing:.08em; margin:4px 0 2px; }
+  .sub { font-size:12px; color:var(--muted); margin:0 0 16px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px;
+          padding:16px; margin-bottom:14px; }
+  label.fl { display:block; font-size:13px; font-weight:bold; margin:0 0 6px; }
+  input, select { width:100%; font-size:16px; padding:12px; border:1px solid var(--line);
+                  border-radius:8px; background:#fff; color:var(--ink); }
+  input#f_code { font-size:22px; letter-spacing:.12em; text-align:center;
+                 text-transform:uppercase; font-variant-numeric:tabular-nums; }
+  .btn { width:100%; padding:15px; font-size:16px; font-weight:bold; border:0;
+         border-radius:8px; background:var(--ink); color:#fff; margin-top:12px; }
+  .btn:disabled { opacity:.45; }
+  .btn.ghost { background:#fff; color:var(--ink); border:1px solid var(--line); }
+  .btn.go { background:var(--ok); }
+  .res { border-radius:10px; padding:14px; margin-top:14px; font-size:15px; }
+  .res b { display:block; font-size:18px; margin-bottom:4px; }
+  .res.ok   { background:var(--okbg);   border:1px solid #bfe3cc; color:var(--ok); }
+  .res.ng   { background:var(--ngbg);   border:1px solid #f3c5c0; color:var(--ng); }
+  .res.warn { background:var(--warnbg); border:1px solid #ecd9a8; color:var(--warn); }
+  .res .d { color:var(--ink); font-size:14px; margin-top:6px; }
+  .gap { height:12px; }
+  .muted { color:var(--muted); font-size:12px; }
+  #lock { position:fixed; inset:0; background:var(--bg); z-index:9; padding-top:18vh; }
+  .hide { display:none !important; }
+</style>
+</head>
+<body>
+
+<!-- 合言葉 -->
+<div id="lock">
+  <div class="wrap">
+    <h1>OLD ORDER クーポン照合</h1>
+    <p class="sub">店舗スタッフ用</p>
+    <div class="card">
+      <label class="fl">合言葉</label>
+      <input type="password" id="f_pass" autocomplete="off" placeholder="店舗の合言葉">
+      <button class="btn" id="btn_unlock">入る</button>
+      <div id="lock_msg" class="muted" style="margin-top:10px"></div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <h1>OLD ORDER クーポン照合</h1>
+  <p class="sub" id="area_label"></p>
+
+  <!-- ① コードを確認 -->
+  <div class="card">
+    <label class="fl">クーポンコード</label>
+    <input type="text" id="f_code" autocomplete="off" autocapitalize="characters"
+           placeholder="OO-KOC-A3F7">
+    <div class="muted" style="margin-top:6px">お客様のDMかメールに書かれているコードです</div>
+    <button class="btn" id="btn_check">確認する</button>
+    <div id="result"></div>
+  </div>
+
+  <!-- ② 使用済みにする -->
+  <div class="card hide" id="card_use">
+    <label class="fl">店舗</label>
+    <select id="f_store"></select>
+    <div class="gap"></div>
+    <label class="fl">対応したスタッフ</label>
+    <input type="text" id="f_staff" autocomplete="off" placeholder="お名前">
+    <button class="btn go" id="btn_use">このコードを使用済みにする</button>
+    <div class="muted" style="margin-top:10px">
+      使用済みにしてから、スマレジで小計割引30%を入れてください。
+    </div>
+  </div>
+
+  <button class="btn ghost hide" id="btn_next">次のお客様</button>
+</div>
+
+<script>
+var $ = function (id) { return document.getElementById(id); };
+var PASS = '', STORES = [], CUR = '';
+
+function call(fn) {
+  var args = Array.prototype.slice.call(arguments, 1);
+  return new Promise(function (res, rej) {
+    google.script.run.withSuccessHandler(res).withFailureHandler(rej)[fn].apply(null, args);
+  });
+}
+
+function show(cls, title, detail) {
+  $('result').innerHTML = '<div class="res ' + cls + '"><b>' + title + '</b>' +
+    (detail ? '<div class="d">' + detail + '</div>' : '') + '</div>';
+}
+
+/* ---------- 合言葉 ---------- */
+function unlock(pass) {
+  $('lock_msg').textContent = '確認しています…';
+  return call('checkPass', pass).then(function (d) {
+    PASS = pass; STORES = d.stores || [];
+    try { sessionStorage.setItem('oo_cp_pass', pass); } catch (e) {}
+    $('area_label').textContent = d.area + '／店舗スタッフ用';
+    var sel = $('f_store');
+    sel.innerHTML = '';
+    STORES.forEach(function (s) {
+      var o = document.createElement('option'); o.textContent = s; sel.appendChild(o);
+    });
+    $('lock').classList.add('hide');
+    $('f_code').focus();
+  }).catch(function (e) {
+    $('lock_msg').textContent = e.message || '合言葉が違います';
+  });
+}
+
+$('btn_unlock').onclick = function () { unlock($('f_pass').value.trim()); };
+$('f_pass').addEventListener('keydown', function (e) {
+  if (e.key === 'Enter') $('btn_unlock').click();
+});
+
+/* ---------- ① 確認 ---------- */
+$('btn_check').onclick = function () {
+  var code = $('f_code').value.trim();
+  if (!code) { show('warn', 'コードを入れてください'); return; }
+  var b = this; b.disabled = true; b.textContent = '確認中…';
+  $('card_use').classList.add('hide');
+  $('btn_next').classList.add('hide');
+  call('lookup', PASS, code).then(function (r) {
+    if (r.status === 'ok') {
+      CUR = r.code;
+      show('ok', '使えます', 'コード ' + r.code + '<br>有効期限 ' + (r.expiry || '—'));
+      $('card_use').classList.remove('hide');
+    } else if (r.status === 'used') {
+      show('ng', '使用済みです',
+        '使用日時 ' + r.usedAt + '<br>使用店舗 ' + (r.usedStore || '—') +
+        '<br>対応 ' + (r.usedBy || '—') +
+        '<br><br>値引きはしないでください。お客様には「このコードは使用済みになっています」とお伝えし、統括にご連絡ください。');
+      $('btn_next').classList.remove('hide');
+    } else if (r.status === 'expired') {
+      show('ng', '有効期限が切れています', '有効期限 ' + r.expiry +
+        '<br><br>値引きはしないでください。統括にご連絡ください。');
+      $('btn_next').classList.remove('hide');
+    } else {
+      show('ng', '見つかりません',
+        'コードの打ち間違いがないかご確認ください。合っているのに出ない場合は、値引きはせず統括にご連絡ください。');
+      $('btn_next').classList.remove('hide');
+    }
+  }).catch(function (e) {
+    show('warn', '確認できませんでした', (e.message || '') +
+      '<br><br>電波の状況をご確認ください。それでも出ない場合は、コードと日付を控えたうえで値引きを通し、あとで統括にご連絡ください。');
+  }).then(function () {
+    b.disabled = false; b.textContent = '確認する';
+  });
+};
+
+/* ---------- ② 使用済みにする ---------- */
+$('btn_use').onclick = function () {
+  var staff = $('f_staff').value.trim();
+  if (!staff) { show('warn', '対応したスタッフ名を入れてください'); return; }
+  var b = this; b.disabled = true; b.textContent = '処理中…';
+  call('redeem', PASS, CUR, $('f_store').value, staff).then(function (r) {
+    if (r.status === 'done') {
+      show('ok', '使用済みにしました',
+        'コード ' + r.code + '<br>' + r.usedAt + ' ' + r.usedStore +
+        '<br><br>スマレジで小計割引30%を入れてください。');
+      $('card_use').classList.add('hide');
+    } else if (r.status === 'used') {
+      show('ng', 'すでに使用済みでした',
+        '使用日時 ' + r.usedAt + '<br>使用店舗 ' + (r.usedStore || '—') +
+        '<br><br>値引きはしないでください。');
+      $('card_use').classList.add('hide');
+    } else if (r.status === 'expired') {
+      show('ng', '有効期限が切れています', '有効期限 ' + r.expiry);
+      $('card_use').classList.add('hide');
+    } else {
+      show('ng', '見つかりません');
+      $('card_use').classList.add('hide');
+    }
+    $('btn_next').classList.remove('hide');
+  }).catch(function (e) {
+    show('warn', '処理できませんでした', (e.message || '') +
+      '<br><br>もう一度お試しください。それでも出ない場合は、コードと日付を控えたうえで値引きを通し、あとで統括にご連絡ください。');
+  }).then(function () {
+    b.disabled = false; b.textContent = 'このコードを使用済みにする';
+  });
+};
+
+/* ---------- 次のお客様 ---------- */
+$('btn_next').onclick = function () {
+  CUR = '';
+  $('f_code').value = '';
+  $('f_staff').value = $('f_staff').value;   // スタッフ名は残す
+  $('result').innerHTML = '';
+  $('card_use').classList.add('hide');
+  $('btn_next').classList.add('hide');
+  $('f_code').focus();
+};
+
+/* ---------- 起動 ---------- */
+(function boot() {
+  var p = '';
+  try { p = sessionStorage.getItem('oo_cp_pass') || ''; } catch (e) {}
+  if (p) unlock(p);
+})();
+</script>
+</body>
+</html>
