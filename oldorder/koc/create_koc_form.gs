@@ -36,6 +36,10 @@ function createKocForm() {
     '3. このフォームから応募する\n' +
     '4. 1週間以内にメールでクーポンをお送りします\n' +
     '\n' +
+    '★タグ付けがないと、こちらで投稿を確認できません。\n' +
+    '　確認できない場合はクーポンをお渡しできませんので、必ずタグ付けをお願いします。\n' +
+    '　投稿は、このフォームにご記入いただいたあとで大丈夫です。\n' +
+    '\n' +
     '────────────────────\n' +
     '■ 投稿について\n' +
     '────────────────────\n' +
@@ -100,28 +104,11 @@ function createKocForm() {
   // 6. アカウント
   form.addTextItem()
       .setTitle('投稿するアカウント名（@から入力してください）')
-      .setHelpText('例）@oldorder_taro')
+      .setHelpText('このアカウントからのご投稿を探します。お間違いのないようご記入ください。\n' +
+                   '例）@oldorder_taro')
       .setRequired(true);
 
-  // 7. 投稿URL
-  form.addTextItem()
-      .setTitle('投稿のURL')
-      .setHelpText('投稿を開いて「リンクをコピー」「共有」からコピーしたものを貼り付けてください')
-      .setRequired(true);
-
-  // 8. タグ付けの確認
-  form.addCheckboxItem()
-      .setTitle('タグ付けの確認')
-      .setHelpText(
-        '店舗でご購入の方は2つ、オンラインでご購入の方は @oldorder_japan のみ'
-      )
-      .setChoiceValues([
-        '購入した店舗のアカウントをタグ付けした（店舗購入の方のみ）',
-        '@oldorder_japan をタグ付けした'
-      ])
-      .setRequired(true);
-
-  // 9. 二次利用の承諾
+  // 7. 二次利用の承諾
   form.addSectionHeaderItem()
       .setTitle('投稿の二次利用について')
       .setHelpText(
@@ -149,7 +136,7 @@ function createKocForm() {
       .setHelpText('例）顔が写っている部分は使わないでほしい　など')
       .setRequired(false);
 
-  // 10. 第三者の写り込み
+  // 8. 第三者の写り込み
   form.addMultipleChoiceItem()
       .setTitle('投稿に、ご本人以外の方が写る予定はありますか')
       .setChoiceValues([
@@ -159,13 +146,13 @@ function createKocForm() {
       ])
       .setRequired(true);
 
-  // 11. 年齢（ここで分岐する。このページの最後の設問にすること）
+  // 9. 年齢（ここで分岐する。このページの最後の設問にすること）
   const ageItem = form.addMultipleChoiceItem()
       .setTitle('ご年齢')
       .setHelpText('18歳未満の方は、保護者の方の同意が必要です')
       .setRequired(true);
 
-  // 12-A. 18歳未満の方だけに表示するページ（どちらも必須）
+  // 10-A. 18歳未満の方だけに表示するページ（氏名の記入をもって同意とみなす）
   const minorPage = form.addPageBreakItem()
       .setTitle('保護者の方の同意について')
       .setHelpText(
@@ -185,7 +172,7 @@ function createKocForm() {
       .setHelpText('ご記入をもって、保護者の方の同意をいただいたものとして取り扱います')
       .setRequired(true);
 
-  // 12-B. 最後のページ（全員）
+  // 10-B. 最後のページ（全員）
   const lastPage = form.addPageBreakItem().setTitle('最後に');
 
   form.addParagraphTextItem()
@@ -203,8 +190,14 @@ function createKocForm() {
 
   form.setConfirmationMessage(
     'ご応募ありがとうございました。\n' +
-    '内容を確認のうえ、1週間以内にご登録のメールアドレスへクーポンをお送りします。\n' +
-    'しばらくお待ちください。'
+    '\n' +
+    'このあとご投稿いただく際は、タグ付けを忘れずにお願いします。\n' +
+    '　・店舗でご購入の方 … 購入された店舗 ＋ @oldorder_japan\n' +
+    '　・オンラインでご購入の方 … @oldorder_japan のみ\n' +
+    '\n' +
+    'タグ付けがないと投稿を確認できず、クーポンをお渡しできません。\n' +
+    '\n' +
+    '投稿を確認でき次第、1週間以内にご登録のメールアドレスへクーポンをお送りします。'
   );
 
   // 回答をスプレッドシートへ
