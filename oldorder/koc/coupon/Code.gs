@@ -85,10 +85,25 @@ function fmtDT_(d) {
   return Utilities.formatDate(d, TZ, 'yyyy/MM/dd HH:mm');
 }
 
-/** 今日の0時（Asia/Tokyo） */
+/** 今日の日付（Asia/Tokyo）を yyyy/MM/dd の文字列で返す。
+ *  文字列で比べるのは、日付のパースがプロジェクトのタイムゾーンに
+ *  引きずられて1日ずれるのを避けるため。ゼロ埋めなので大小比較が効く。 */
+function todayStr_() {
+  return Utilities.formatDate(new Date(), TZ, 'yyyy/MM/dd');
+}
+
+/** 今日の0時（Asia/Tokyo）。発行日として書き込む用 */
 function today_() {
-  const s = Utilities.formatDate(new Date(), TZ, 'yyyy/MM/dd');
-  return new Date(s + ' 00:00:00');
+  const p = todayStr_().split('/');
+  return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2]));
+}
+
+/** n か月後。月末日は繰り上げずにその月の末日に丸める
+ *  （11/30 + 3か月 → 2/28。setMonth だけだと 3/2 になる） */
+function addMonths_(d, n) {
+  const y = d.getFullYear(), m = d.getMonth(), day = d.getDate();
+  const last = new Date(y, m + n + 1, 0).getDate();
+  return new Date(y, m + n, Math.min(day, last));
 }
 
 /** コードを探す。見つかれば行番号と中身を返す */
@@ -118,7 +133,7 @@ function state_(hit) {
       usedBy: String(v[COL.usedBy - 1] || '')
     };
   }
-  if (expiry instanceof Date && expiry < today_()) {
+  if (expiry instanceof Date && fmt_(expiry) < todayStr_()) {
     return { status: 'expired', expiry: fmt_(expiry) };
   }
   return { status: 'ok', expiry: fmt_(expiry), name: String(v[COL.name - 1] || '') };
@@ -214,8 +229,7 @@ function issueCodes(n) {
       .forEach(function (r) { exists[norm_(r[0])] = true; });
   }
   const issued = today_();
-  const expiry = new Date(issued.getTime());
-  expiry.setMonth(expiry.getMonth() + VALID_MONTHS);
+  const expiry = addMonths_(issued, VALID_MONTHS);
 
   const rows = [];
   for (let i = 0; i < count; i++) {
