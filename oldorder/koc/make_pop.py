@@ -84,7 +84,7 @@ body{font-family:"Noto Sans CJK JP","Noto Sans JP","Hiragino Sans",sans-serif;
       <div class="lab">COUPON</div>
       <div class="big">30%OFF</div>
       <div class="cond">次回のお買い物で使えます<br>
-      割引の上限 10,000円／有効期限 発行から3か月<br>
+      有効期限 発行から3か月／割引の上限はありません<br>
       他の割引との併用はできません</div>
     </div>
     <div class="qrwrap">QRPLACE CAPPLACE</div>
