@@ -91,7 +91,6 @@ body{font-family:"Noto Sans CJK JP","Noto Sans JP","Hiragino Sans",sans-serif;
   </div>
 
   <div class="note">
-    投稿には <span class="pr">「#PR」</span> を入れてください。クーポンをお渡しする企画であることが分かるようにするためのものです。<br>
     いただいた投稿は、当社の広告・SNS・ウェブサイト・店頭などで使わせていただく場合があります（フォームで承諾をいただきます）。<br>
     内容は自由です。良いことを書いていただく必要はありません。率直な感想をそのままご投稿ください。
   </div>

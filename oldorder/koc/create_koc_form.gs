@@ -42,9 +42,6 @@ function createKocForm() {
     '内容は自由です。良いことを書いていただく必要はありません。\n' +
     '率直な感想をそのままご投稿ください。\n' +
     '\n' +
-    '当社がクーポンをお渡しする企画であることが分かるよう、\n' +
-    '投稿の本文に「#PR」を入れてください（冒頭付近を推奨）。\n' +
-    '\n' +
     '────────────────────\n' +
     '■ 参考（こんな感じの投稿をいただいています）\n' +
     '────────────────────\n' +
@@ -98,19 +95,19 @@ function createKocForm() {
       .setChoiceValues(['Instagram（リール）', 'TikTok', '両方'])
       .setRequired(true);
 
-  // 5. アカウント
+  // 6. アカウント
   form.addTextItem()
       .setTitle('投稿したアカウント名（@から入力してください）')
       .setHelpText('例）@oldorder_taro')
       .setRequired(true);
 
-  // 6. 投稿URL
+  // 7. 投稿URL
   form.addTextItem()
       .setTitle('投稿のURL')
       .setHelpText('投稿を開いて「リンクをコピー」「共有」からコピーしたものを貼り付けてください')
       .setRequired(true);
 
-  // 7. タグ付けの確認
+  // 8. タグ付けの確認
   form.addCheckboxItem()
       .setTitle('タグ付けの確認')
       .setHelpText(
@@ -120,16 +117,6 @@ function createKocForm() {
         '購入した店舗のアカウントをタグ付けした（店舗購入の方のみ）',
         '@oldorder_japan をタグ付けした'
       ])
-      .setRequired(true);
-
-  // 8. PR表記
-  form.addMultipleChoiceItem()
-      .setTitle('投稿の本文に「#PR」を入れましたか')
-      .setHelpText(
-        'クーポンをお渡しする企画であることを分かるようにするためのものです。' +
-        '入っていない場合は、お手数ですが追記をお願いすることがあります。'
-      )
-      .setChoiceValues(['入れた', 'まだ入れていない'])
       .setRequired(true);
 
   // 9. 二次利用の承諾
