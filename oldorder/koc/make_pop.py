@@ -3,7 +3,7 @@
 
 使い方:
   python3 make_pop.py                      # QRなし（プレースホルダ）
-  python3 make_pop.py "https://forms.gle/xxxx"   # QR入り
+  python3 make_pop.py "https://docs.google.com/forms/d/e/.../viewform"   # QR入り
 
 出力: 店内POP_投稿クーポン.pdf （A4縦1枚）
 """
@@ -56,6 +56,7 @@ body{font-family:"Noto Sans CJK JP","Noto Sans JP","Hiragino Sans",sans-serif;
 .qrcap{font-size:7.6pt;margin-top:2mm;line-height:1.5;color:#444}
 .note{font-size:8pt;color:#444;margin-top:6mm;line-height:1.75;border-top:1px solid #bbb;padding-top:3mm}
 .pr{font-weight:800;color:#111}
+.tagwarn{font-size:9pt;font-weight:800;margin-top:2.5mm;padding-top:2.2mm;border-top:1px solid #999}
 </style></head><body>
   <div class="eyebrow">OLD ORDER</div>
   <div class="h1">投稿して<br><em>30%OFF</em></div>
@@ -63,12 +64,12 @@ body{font-family:"Noto Sans CJK JP","Noto Sans JP","Hiragino Sans",sans-serif;
   次回のお買い物で使える30%OFFクーポンをお送りします。</div>
 
   <div class="steps">
-    <div class="step"><div class="n">1</div><div class="t">動画を<br>投稿する</div>
+    <div class="step"><div class="n">1</div><div class="t">この場で<br>応募する</div>
+      <div class="d">右のQRからフォームにご記入ください。1〜2分で終わります。</div></div>
+    <div class="step"><div class="n">2</div><div class="t">あとで動画を<br>投稿する</div>
       <div class="d">Instagramのリール／TikTok どちらでも。商品が写っていればOK、内容は自由です。</div></div>
-    <div class="step"><div class="n">2</div><div class="t">タグを<br>つける</div>
-      <div class="d">下のとおりにタグ付けしてください。</div></div>
-    <div class="step"><div class="n">3</div><div class="t">フォームから<br>応募する</div>
-      <div class="d">右のQRから。1週間以内にメールでクーポンが届きます。</div></div>
+    <div class="step"><div class="n">3</div><div class="t">タグを<br>つける</div>
+      <div class="d">下のとおりにタグ付けしてください。確認でき次第クーポンをお送りします。</div></div>
   </div>
 
   <div class="tagbox">
@@ -77,6 +78,7 @@ body{font-family:"Noto Sans CJK JP","Noto Sans JP","Hiragino Sans",sans-serif;
       <div>店舗で買った方<br><b>この店舗のアカウント ＋ @oldorder_japan</b></div>
       <div>オンラインで買った方<br><b>@oldorder_japan のみ</b></div>
     </div>
+    <div class="tagwarn">タグ付けがないと投稿を見つけられず、クーポンをお渡しできません。</div>
   </div>
 
   <div class="bottom">
@@ -85,7 +87,7 @@ body{font-family:"Noto Sans CJK JP","Noto Sans JP","Hiragino Sans",sans-serif;
       <div class="big">30%OFF</div>
       <div class="cond">次回のお買い物で使えます<br>
       有効期限 発行から3か月／割引の上限はありません<br>
-      他の割引との併用はできません</div>
+      他の割引との併用はできません／おひとり様 月1枚まで</div>
     </div>
     <div class="qrwrap">QRPLACE CAPPLACE</div>
   </div>
