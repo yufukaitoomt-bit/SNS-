@@ -11,6 +11,8 @@
 | --- | --- | --- | --- |
 | ①-a | 店舗 | 会計時にPOPを見せて案内する | 購入時 |
 | ①-b | EC | 発送完了メール（Shopifyの自動返信）にフォームURLを載せる | 発送時 |
+
+応募フォーム（配布するURL）：https://docs.google.com/forms/d/e/1FAIpQLSef8TYIeaL7pk5w_dy4egNUXTvblrpByCcbwbzowA8QSWUOlQ/viewform
 | ② | お客様 | リールを投稿、指定アカウントをタグ付け | 任意 |
 | ③ | お客様 | Googleフォームから応募 | 投稿後 |
 | ④ | 統括 | 応募内容を確認（投稿の特定・タグ・承諾） | **毎週月曜** |

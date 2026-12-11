@@ -9,9 +9,13 @@
 
 - 商品を購入したお客様が、投稿後に応募するためのフォーム。
 - フォーム名：OLD ORDER 投稿クーポン 応募フォーム
+- 回答用URL（配布するもの）：https://docs.google.com/forms/d/e/1FAIpQLSef8TYIeaL7pk5w_dy4egNUXTvblrpByCcbwbzowA8QSWUOlQ/viewform
+- 編集用URL：https://docs.google.com/forms/d/1d2Rr6VhT302UacEXwFG9n3ECbHQcHU-edN1xc-Q2jgc/edit
+- 回答一覧：https://docs.google.com/spreadsheets/d/1-uhBZdN2sqfRhn80Kk5FV6yryV23-ttpe1jjBZxI7BE/edit
+- Googleアカウントへのログインは不要。メールアドレスはお客様が手で入力する。
 - メールアドレスは自動収集する（クーポン送付先になるため）。
 - 回答はスプレッドシート「OLD ORDER 投稿クーポン 応募一覧」に自動で溜まる。
-- 設問は全10問（メールアドレスの自動収集を除く）。18歳未満の方には保護者のお名前が1問、追加で必須になる。
+- 設問は全11問（メールアドレスの収集を除く）。うち任意は2問（二次利用のご希望、その他ご連絡事項）。18歳未満の方には保護者のお名前が1問、追加で必須になる。
 - フォームは**店頭でご購入時にその場で回答していただく**。投稿はこのあとになるため、投稿に関する設問は未来形で書いている。
 
 ### 1. 冒頭の説明文

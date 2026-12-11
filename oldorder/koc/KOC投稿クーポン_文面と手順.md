@@ -177,7 +177,7 @@ OLD ORDER
 　　 （Instagramのリール／TikTok どちらでも）
 　2. @oldorder_japan をタグ付けする
 　3. 下のフォームから応募する
-　　 〈フォームURL〉
+　　 https://docs.google.com/forms/d/e/1FAIpQLSef8TYIeaL7pk5w_dy4egNUXTvblrpByCcbwbzowA8QSWUOlQ/viewform
 
 内容は自由です。良いことを書いていただく必要はありません。
 ご投稿から1週間以内に、メールでクーポンをお送りします。
@@ -194,7 +194,7 @@ OLD ORDER
 ## 入れる場所
 
 - Shopify管理画面 → 設定 → 通知 → **発送通知（Shipping confirmation）**
-- フォームのURLが決まってから作業します。**未作成なので、まだ入れられません。**
+- フォームのURLは上記のとおり確定しています。Shopify管理画面 → 設定 → 通知 → 発送通知（Shipping confirmation）に差し込んでください。
 
 ---
 
