@@ -69,6 +69,9 @@
 
 - 店舗ではスマレジを使うためShopifyの割引コードが使えない。**照合ページ**でコードを確認し、使用済みにしてから値引きを入力する。
 - 照合ページはGoogleのサーバーで動く。統括が休みの日でも、土日でも動く。人の手を介さない。
+- 照合ページURL：https://script.google.com/macros/s/AKfycbyRfCz043rt2wpE6Gijr4ra3FVW6Kw8Cfr8XuxAZglwkG1g-7m-XSD8inR7gdBdDxlYxQ/exec
+- 各店のレジにスタッフ用カード（A4）を貼り、QRから開けるようにする。**合言葉はカードに書かない。**店長から口頭またはチャットで伝える。
+- 管理シート（統括のみ）：https://docs.google.com/spreadsheets/d/1cO4HP4ZEpo34yPMF0KVfOtYldPMR5Oxn2pNHMFRAILs/edit
 - 合言葉は拠点ごとに3つ。東京（原宿明治通り・裏原）は oldordertokyo、大阪（南堀江）は oldorderosaka、名古屋（PARCO）は oldordernagoya。
 - 合言葉を店舗外に出さないこと。退職者が出た場合は統括が合言葉を変更する。
 
