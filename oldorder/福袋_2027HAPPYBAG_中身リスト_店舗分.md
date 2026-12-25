@@ -1,89 +1,178 @@
-# 2027 HAPPY BAG 中身リスト（店舗分・72袋）
-
-作成 2026/12/25　在庫はShopify（4店舗＋大阪倉庫・事務所・東京事務所の合計）時点値
+# 2027 HAPPY BAG 中身リスト（店舗分・72袋／店舗別）
+作成 2026/12/25 更新　引当元は**大阪倉庫・大阪事務所・東京事務所のみ**（店頭在庫は販売用に残す）
 
 ---
 
 ## 結論
 
-店舗分は **4店舗 × サイズ36〜44 × 各2個 = 72袋**。
-封入上代は **1袋あたり平均 ¥39,921**（販売 ¥22,000税込）。全サイズ在庫で足ります。
+4店舗 × サイズ36〜44 × 各2個 = **72袋**。封入上代は **1袋あたり平均 ¥39,447**（販売 ¥22,000税込）。
 
-構成は **スニーカー1点＋OVCアパレル1点**。
-売れ筋（Turbo GT）はサイズ36のみ、各店2袋＝合計8袋に限定。残り64袋は消化率の低い品番から出します。
+**中身は4店舗すべてバラバラ**にしました。同じサイズでも店によって品番・カラーが変わります。
+**72袋すべて消化率の低い品番**で、売れ筋（Turbo GT・OCAI定番）は1袋も使っていません。
+
+- 原宿明治通り：18袋／平均 ¥40,089
+- 裏原：18袋／平均 ¥39,417
+- 大阪南堀江：18袋／平均 ¥39,172
+- 名古屋PARCO：18袋／平均 ¥39,111
 
 ---
 
-## 1. サイズ別の中身
+## 1. 原宿明治通り店（18袋）
 
 | サイズ | スニーカー | 上代 | アパレル（OVC） | 上代 | 封入上代 |
 |---|---|---|---|---|---|
-| 36 | Turbo GT / White Silver | 24,200 | TシャツS（RED 4／MUSHROOM 4） | 15,400〜16,500 | 39,600〜40,700 |
-| 37 | OGoal / Starring Blue・Space Silver・Panda Black | 22,000 | パーカー・スウェットS | 17,600 | 39,600 |
-| 38 | Turbo 2000 / Black Snow | 22,000 | LACONIA パーカー M | 17,600 | 39,600 |
-| 39 | Turbo 2000 / Glacier White | 22,000 | BROWN SLOGAN パーカー M | 17,600 | 39,600 |
-| 40 | Turbo 2000 / Glacier White | 22,000 | VINTAGE RACECAR スウェット M | 17,600 | 39,600 |
-| 41 | OGoal / Panda Black | 22,000 | "RACING" パーカー L | 17,600 | 39,600 |
-| 42 | Turbo 2000 / Glacier White | 22,000 | FLAGLOGO パーカー L | 17,600 | 39,600 |
-| 43 | BBIMP / Black Bugs Bunny Shoes Black | 24,200 | パーカー・スウェットXL 5／TシャツXL 3 | 16,500〜17,600 | 40,700〜41,800 |
-| 44 | BBIMP / Black Bugs Bunny Shoes Black | 24,200 | TシャツXL（RED 4／Gray 4） | 15,400〜16,500 | 39,600〜40,700 |
+| 36 | BBIMP Phantom Canvas Low / Black | 16,500 | パンツ S | 22,000 | 38,500 |
+| 36 | Turbo 2000 / Destroyed Black | 24,200 | パーカー/スウェット S | 17,600 | 41,800 |
+| 37 | Summer Runner / Starry White | 16,500 | パーカー/スウェット S | 17,600 | 34,100 |
+| 37 | BBIMP QBoots / Beige | 24,200 | パーカー/スウェット S | 17,600 | 41,800 |
+| 38 | BBIMP Phantom Canvas Low / Black | 16,500 | パンツ M | 22,000 | 38,500 |
+| 38 | BBIMP QBoots / Beige | 24,200 | パーカー/スウェット M | 17,600 | 41,800 |
+| 39 | Summer Runner / Starry White | 16,500 | パンツ M | 22,000 | 38,500 |
+| 39 | BBIMP QBoots / Beige | 24,200 | パーカー/スウェット M | 17,600 | 41,800 |
+| 40 | BBIMP Phantom Canvas Low / Black | 16,500 | パンツ M | 22,000 | 38,500 |
+| 40 | BBIMP Black Bugs Bunny / Black | 24,200 | パーカー/スウェット M | 17,600 | 41,800 |
+| 41 | BBIMP Phantom Canvas Low / Black | 16,500 | パンツ L | 22,000 | 38,500 |
+| 41 | BBIMP Black Bugs Bunny / Black | 24,200 | パーカー/スウェット L | 17,600 | 41,800 |
+| 42 | BBIMP Phantom Canvas Low / Black | 16,500 | パンツ L | 22,000 | 38,500 |
+| 42 | Turbo 2000 / Destroyed Black | 24,200 | パーカー/スウェット L | 17,600 | 41,800 |
+| 43 | Turbo Lite / Navy Blue | 17,600 | パンツ XL | 22,000 | 39,600 |
+| 43 | BBIMP Black Bugs Bunny / Black | 24,200 | パーカー XL | 17,600 | 41,800 |
+| 44 | OLD ORDER Canvas / White | 19,800 | パンツ XL | 22,000 | 41,800 |
+| 44 | BBIMP Black Bugs Bunny / Black | 24,200 | Tシャツ XL | 16,500 | 40,700 |
 
-アパレルのサイズはスニーカーサイズに連動させています。
-**36・37 → S｜38・39・40 → M｜41・42 → L｜43・44 → XL**
+## 2. 裏原店（18袋）
+
+| サイズ | スニーカー | 上代 | アパレル（OVC） | 上代 | 封入上代 |
+|---|---|---|---|---|---|
+| 36 | Ocai Colorist / Cream Beige | 17,600 | パーカー/スウェット S | 17,600 | 35,200 |
+| 36 | Ocai X-Runner / Bandage Gray | 26,400 | パーカー/スウェット S | 17,600 | 44,000 |
+| 37 | BBIMP Phantom Canvas Low / Black | 16,500 | パーカー/スウェット S | 17,600 | 34,100 |
+| 37 | Turbo 2000 / Destroyed Black | 24,200 | パーカー/スウェット S | 17,600 | 41,800 |
+| 38 | Summer Runner / Ganache Brown | 16,500 | パーカー/スウェット M | 17,600 | 34,100 |
+| 38 | Ocai X-Runner / Mist Grey | 24,200 | パーカー/スウェット M | 17,600 | 41,800 |
+| 39 | BBIMP Phantom Canvas Low / Black | 16,500 | パーカー/スウェット M | 17,600 | 34,100 |
+| 39 | Ocai X-Runner / Bandage Gray | 26,400 | パーカー/スウェット M | 17,600 | 44,000 |
+| 40 | BBIMP Phantom Canvas Low / Black | 16,500 | パーカー/スウェット M | 17,600 | 34,100 |
+| 40 | BBIMP QBoots / Beige | 24,200 | パーカー/スウェット M | 17,600 | 41,800 |
+| 41 | BBIMP Phantom Canvas Low / Black | 16,500 | パンツ L | 22,000 | 38,500 |
+| 41 | Ocai X-Runner / Mist Grey | 24,200 | パーカー/スウェット L | 17,600 | 41,800 |
+| 42 | BBIMP Phantom Canvas Low / Black | 16,500 | パンツ L | 22,000 | 38,500 |
+| 42 | BBIMP QBoots / Beige | 24,200 | パーカー/スウェット L | 17,600 | 41,800 |
+| 43 | Turbo Lite / Navy Blue | 17,600 | パンツ XL | 22,000 | 39,600 |
+| 43 | BBIMP Black Bugs Bunny / Black | 24,200 | スウェット XL | 17,600 | 41,800 |
+| 44 | OLD ORDER Canvas / White | 19,800 | パンツ XL | 22,000 | 41,800 |
+| 44 | BBIMP Black Bugs Bunny / Black | 24,200 | Tシャツ XL | 16,500 | 40,700 |
+
+## 3. 大阪南堀江店（18袋）
+
+| サイズ | スニーカー | 上代 | アパレル（OVC） | 上代 | 封入上代 |
+|---|---|---|---|---|---|
+| 36 | BBIMP Phantom Canvas Low / Black | 16,500 | パーカー/スウェット S | 17,600 | 34,100 |
+| 36 | Ocai X-Runner / Mist Grey | 24,200 | パーカー/スウェット S | 17,600 | 41,800 |
+| 37 | Turbo Lite / Milton Beige | 17,600 | パーカー/スウェット S | 17,600 | 35,200 |
+| 37 | Ocai X-Runner / Bandage Gray | 26,400 | パーカー/スウェット S | 17,600 | 44,000 |
+| 38 | Turbo Lite / Milton Beige | 17,600 | パーカー/スウェット M | 17,600 | 35,200 |
+| 38 | Turbo 2000 / Destroyed Black | 24,200 | パーカー/スウェット M | 17,600 | 41,800 |
+| 39 | Turbo Lite / Milton Beige | 17,600 | パーカー/スウェット M | 17,600 | 35,200 |
+| 39 | Ocai X-Runner / Storm Brown | 24,200 | パーカー/スウェット M | 17,600 | 41,800 |
+| 40 | OLD ORDER Resculpt / Noir Etain | 19,800 | パーカー/スウェット M | 17,600 | 37,400 |
+| 40 | BBIMP Black Bugs Bunny / Black | 24,200 | パーカー/スウェット M | 17,600 | 41,800 |
+| 41 | OLD ORDER Resculpt / Noir Etain | 19,800 | パーカー/スウェット L | 17,600 | 37,400 |
+| 41 | BBIMP Black Bugs Bunny / Black | 24,200 | パーカー/スウェット L | 17,600 | 41,800 |
+| 42 | Turbo 2000 / Glacier White | 22,000 | パーカー/スウェット L | 17,600 | 39,600 |
+| 42 | BBIMP Black Bugs Bunny / Black | 24,200 | パーカー/スウェット L | 17,600 | 41,800 |
+| 43 | OLD ORDER Canvas / White | 19,800 | パンツ XL | 22,000 | 41,800 |
+| 43 | BBIMP Twist Canvas / Black | 20,900 | Tシャツ XL | 16,500 | 37,400 |
+| 44 | BBIMP Twist Canvas / Black | 20,900 | Tシャツ XL | 15,400 | 36,300 |
+| 44 | BBIMP Black Bugs Bunny / Black | 24,200 | Tシャツ XL | 16,500 | 40,700 |
+
+## 4. 名古屋PARCO店（18袋）
+
+| サイズ | スニーカー | 上代 | アパレル（OVC） | 上代 | 封入上代 |
+|---|---|---|---|---|---|
+| 36 | Ocai Ballet Trainer / Rose Silk | 19,800 | パーカー/スウェット S | 17,600 | 37,400 |
+| 36 | BBIMP Twist Canvas / Leopard | 22,000 | パーカー/スウェット S | 17,600 | 39,600 |
+| 37 | BBIMP Dinosaur Rfossil / Black | 19,800 | パーカー/スウェット S | 17,600 | 37,400 |
+| 37 | BBIMP QBoots / Beige | 24,200 | パーカー/スウェット S | 17,600 | 41,800 |
+| 38 | OLD ORDER Resculpt / Natural Sable | 19,800 | パーカー/スウェット M | 17,600 | 37,400 |
+| 38 | Turbo 2000 / Black Snow | 22,000 | パーカー/スウェット M | 17,600 | 39,600 |
+| 39 | BBIMP Dinosaur Rfossil / Black | 19,800 | パーカー/スウェット M | 17,600 | 37,400 |
+| 39 | BBIMP QBoots / Beige | 24,200 | パーカー/スウェット M | 17,600 | 41,800 |
+| 40 | Turbo Lite / White | 20,900 | パーカー/スウェット M | 17,600 | 38,500 |
+| 40 | Turbo 2000 / Glacier White | 22,000 | パーカー/スウェット M | 17,600 | 39,600 |
+| 41 | OGoal / Panda Black | 22,000 | パーカー/スウェット L | 17,600 | 39,600 |
+| 41 | Turbo 2000 / Glacier White | 22,000 | パーカー/スウェット L | 17,600 | 39,600 |
+| 42 | Turbo 2000 / Glacier White | 22,000 | パーカー/スウェット L | 17,600 | 39,600 |
+| 42 | BBIMP QBoots / Beige | 24,200 | パーカー/スウェット L | 17,600 | 41,800 |
+| 43 | Turbo 2000 / Glacier White | 22,000 | Tシャツ XL | 16,500 | 38,500 |
+| 43 | BBIMP Black Bugs Bunny / Black | 24,200 | Tシャツ XL | 16,500 | 40,700 |
+| 44 | BBIMP Twist Canvas / Black | 20,900 | Tシャツ XL | 15,400 | 36,300 |
+| 44 | Turbo 2000 / Glacier White | 22,000 | Tシャツ XL | 15,400 | 37,400 |
 
 ---
 
-## 2. 引当リスト（4店舗合計・各店はこの1/4）
+## 5. 引当リスト（スニーカー・4店舗合計）
 
-### スニーカー
+| 品番・カラー | 上代 | サイズ：必要数 | 計 |
+|---|---|---|---|
+| BBIMP Phantom Canvas Low / Black | 16,500 | 36：2／37：1／38：1／39：1／40：2／41：2／42：2 | 11 |
+| Summer Runner / Ganache Brown | 16,500 | 38：1 | 1 |
+| Summer Runner / Starry White | 16,500 | 37：1／39：1 | 2 |
+| Ocai Colorist / Cream Beige | 17,600 | 36：1 | 1 |
+| Turbo Lite / Milton Beige | 17,600 | 37：1／38：1／39：1 | 3 |
+| Turbo Lite / Navy Blue | 17,600 | 43：2 | 2 |
+| BBIMP Dinosaur Rfossil / Black | 19,800 | 37：1／39：1 | 2 |
+| OLD ORDER Canvas / White | 19,800 | 43：1／44：2 | 3 |
+| OLD ORDER Resculpt / Natural Sable | 19,800 | 38：1 | 1 |
+| OLD ORDER Resculpt / Noir Etain | 19,800 | 40：1／41：1 | 2 |
+| Ocai Ballet Trainer / Rose Silk | 19,800 | 36：1 | 1 |
+| BBIMP Twist Canvas / Black | 20,900 | 43：1／44：2 | 3 |
+| Turbo Lite / White | 20,900 | 40：1 | 1 |
+| BBIMP Twist Canvas / Leopard | 22,000 | 36：1 | 1 |
+| OGoal / Panda Black | 22,000 | 41：1 | 1 |
+| Turbo 2000 / Black Snow | 22,000 | 38：1 | 1 |
+| Turbo 2000 / Glacier White | 22,000 | 40：1／41：1／42：2／43：1／44：1 | 6 |
+| BBIMP Black Bugs Bunny / Black | 24,200 | 40：2／41：2／42：1／43：3／44：3 | 11 |
+| BBIMP QBoots / Beige | 24,200 | 37：2／38：1／39：2／40：1／42：2 | 8 |
+| Ocai X-Runner / Mist Grey | 24,200 | 36：1／38：1／41：1 | 3 |
+| Ocai X-Runner / Storm Brown | 24,200 | 39：1 | 1 |
+| Turbo 2000 / Destroyed Black | 24,200 | 36：1／37：1／38：1／42：1 | 4 |
+| Ocai X-Runner / Bandage Gray | 26,400 | 36：1／37：1／39：1 | 3 |
 
-| 品番・カラー | サイズ | 必要数 | 在庫 | 上代 |
-|---|---|---|---|---|
-| 【OLD ORDER】Turbo GT / White Silver | 36 | 8 | 15 | 24,200 |
-| 【OLD ORDER】OGoal / Starring Blue | 37 | 5 | 5 | 22,000 |
-| 【OLD ORDER】OGoal / Space Silver | 37 | 2 | 2 | 22,000 |
-| 【OLD ORDER】OGoal / Panda Black | 37 | 1 | 2 | 22,000 |
-| 【OLD ORDER】Turbo 2000 / Black Snow | 38 | 8 | 17 | 22,000 |
-| 【OLD ORDER】Turbo 2000 / Glacier White | 39 | 8 | 11 | 22,000 |
-| 【OLD ORDER】Turbo 2000 / Glacier White | 40 | 8 | 17 | 22,000 |
-| 【OLD ORDER】OGoal / Panda Black | 41 | 8 | 11 | 22,000 |
-| 【OLD ORDER】Turbo 2000 / Glacier White | 42 | 8 | 20 | 22,000 |
-| 【BBIMP】Black Bugs Bunny Shoes / Black | 43 | 8 | 17 | 24,200 |
-| 【BBIMP】Black Bugs Bunny Shoes / Black | 44 | 8 | 15 | 24,200 |
+すべて大阪倉庫・大阪事務所・東京事務所の在庫内です。
 
-### アパレル（すべてOVC）
+## 6. 引当リスト（アパレル・すべてOVC）
 
-| 品番・カラー | サイズ | 必要数 | 在庫 | 上代 |
-|---|---|---|---|---|
-| FLAG LOGO VINTAGE T-SHIRTS / RED | S | 4 | 4 | 16,500 |
-| MUSHROOM PRINT VINTAGE T-SHIRTS | S | 4 | 4 | 15,400 |
-| GRAFFITILOGO PRINT VINTAGE HOODIE / Vintage White | S | 5 | 5 | 17,600 |
-| GRAFFITILOGO PRINT VINTAGE HOODIE / Vintage Black | S | 2 | 5 | 17,600 |
-| FIRE WALK PRINT VINTAGE CREWNECK SWEAT | S | 1 | 5 | 17,600 |
-| LACONIA PRINT VINTAGE HOODIE / Black Gray | M | 8 | 12 | 17,600 |
-| BROWN SLOGAN LOGO HOODIE | M | 8 | 10 | 17,600 |
-| VINTAGE RACECAR CREWNECK SWEAT | M | 8 | 10 | 17,600 |
-| "RACING" PRINT VINTAGE HOODIE | L | 8 | 10 | 17,600 |
-| FLAGLOGO VINTAGE HOODIE | L | 8 | 10 | 17,600 |
-| FLAGLOGO VINTAGE HOODIE | XL | 2 | 2 | 17,600 |
-| RETRO CAR PRINT CREWNECK SWEAT | XL | 3 | 3 | 17,600 |
-| FIRE WALK PRINT VINTAGE T-SHIRTS / WHITE | XL | 3 | 3 | 16,500 |
-| FLAG LOGO VINTAGE T-SHIRTS / RED | XL | 4 | 4 | 16,500 |
-| FLAG LOGO VINTAGE T-SHIRTS / Gray | XL | 4 | 4 | 15,400 |
+| 区分 | 上代 | 必要数 | 倉庫・事務所在庫 |
+|---|---|---|---|
+| パーカー XL | 17,600 | 1 | 1 |
+| Tシャツ XL | 16,500 | 6 | 15 |
+| Tシャツ XL | 15,400 | 3 | 15 |
+| パーカー/スウェット L | 17,600 | 12 | 60 |
+| パーカー/スウェット M | 17,600 | 21 | 70 |
+| パーカー/スウェット S | 17,600 | 15 | 23 |
+| パンツ M | 22,000 | 3 | 3 |
+| パンツ S | 22,000 | 1 | 1 |
+| パンツ L | 22,000 | 4 | 4 |
+| パンツ XL | 22,000 | 5 | 5 |
+| スウェット XL | 17,600 | 1 | 1 |
+
+パンツ13本とXLのパーカー・スウェット2枚は在庫ちょうどです。先に確保してください。
 
 ---
 
-## 3. この組み方の理由
+## 7. この組み方の理由
 
-- **アパレルは全量OVC**。消化率22.3%で、在庫上代 ¥7,112,038 がほぼ動いていない品番です。
-- **売れ筋はサイズ36だけ**。Turbo GT はサイズ36の在庫週数が42.0週（売れた数の構成比8.8%に対し在庫13.8%）。売れ筋の中で唯一「売れていないサイズ」です。37以上のTurbo GTは通常販売に残します。
-- **スニーカーの中心は Turbo 2000・OGoal・BBIMP**。いずれも消化率39.3%以下の品番です。
-- **封入上代は¥39,600を基本**（スニーカー¥22,000＋アパレル¥17,600）。サイズ36と43・44はXL・Sのアパレル在庫の都合で¥40,700前後になります。
+- **売れ筋はゼロ**。使ったのは消化率5.7〜43.9%の品番と、季節外（Summer Runner）です。
+- **¥16,500帯が14袋、¥17,600以下が20袋**。Phantom Canvas Low・Summer Runner・Turbo Lite・Ocai Colorist です。倉庫在庫が厚く、通常販売では動いていません。
+- **安いスニーカーの袋はパンツ ¥22,000 と組む**。¥16,500＋パーカー¥17,600 だと ¥34,100 まで落ちるので、パンツ在庫13本をここに充てて ¥38,500 に戻しています。
+- **アパレルのサイズはスニーカーサイズに連動**。36・37 → S｜38・39・40 → M｜41・42 → L｜43・44 → XL
+- **引当は倉庫・事務所のみ**。店頭在庫には手を付けていないので、年末年始の店頭販売はそのまま回せます。
 
 ---
 
-## 4. 確認してほしいこと
+## 8. 確認してほしいこと
 
-1. この構成で確定してよいか（サイズ43・44は平均 ¥41,388 と目標を¥1,388上回ります）
-2. 在庫は大阪倉庫・事務所に寄っているので、**各店への引当・配送をいつ動かすか**（店頭販売は1月2日）
-3. EC分は注文数が確定してから、同じ構成で組みます
+1. 平均封入上代 **¥39,447** でよいか（¥16,500帯をこれ以上増やすと平均は下がります）
+2. 大阪倉庫からの各店への配送をいつ動かすか（店頭販売は1月2日）
+3. EC分は注文数が確定してから、同じ考え方で組みます
